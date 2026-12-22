@@ -1,0 +1,8 @@
+﻿**/vendor/
+**/node_modules/
+**/.env
+**/.env.*
+!**/.env.example
+!**/.env.node.example
+logs/*.jsonl
+logs/pids/
