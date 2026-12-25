@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Barang (Admin) — ElectroStock WMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../assets/css/app.css" />
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- TOP HEADER -->
+  <header class="es-topbar px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-3 min-w-0">
+      <button id="menuToggle" type="button" class="md:hidden px-2.5 py-1 rounded border border-white/25 text-xs font-medium">Menu</button>
+      <div class="es-brand-mark w-8 h-8 rounded flex items-center justify-center font-bold text-xs tracking-wider shrink-0">ES</div>
+      <div class="min-w-0">
+        <div class="font-semibold text-sm leading-tight truncate">ElectroStock WMS — Manajemen Persediaan Gudang Elektronik</div>
+        <div class="text-xs text-[#C7D4D6] leading-tight truncate">PT. ElectroStock Indonesia Jaya · Hak Akses Admin</div>
+      </div>
+    </div>
+    <div class="flex items-center gap-2 text-xs">
+      <span id="servedByBadge" class="px-2.5 py-1 rounded bg-white/10 border border-white/15 font-mono text-[11px]">Node: -</span>
+      <span id="cidBadge" class="hidden sm:inline-block px-2.5 py-1 rounded bg-white/10 border border-white/15 font-mono text-[11px]">CID: -</span>
+    </div>
+  </header>
+
+  <div class="flex flex-1 relative">
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="es-sidebar shrink-0 flex flex-col justify-between hidden md:flex md:static absolute inset-y-0 left-0 z-30">
+      <div class="flex-1 overflow-y-auto py-3">
+        <div class="px-4 pb-3 mb-2 border-b border-[#DDDCD5] flex items-center gap-2.5">
+          <div id="sidebarAvatar" class="w-8 h-8 rounded text-[#F4F4F1] text-xs font-bold flex items-center justify-center shrink-0">BS</div>
+          <div class="min-w-0 flex-1">
+            <div id="sidebarUserName" class="font-semibold text-xs leading-tight truncate">Admin</div>
+            <div id="sidebarUserRole" class="text-[11px] font-medium text-[#616D70] mt-0.5">Admin Gudang</div>
+          </div>
+        </div>
+        <nav id="sidebarNav" class="space-y-4 py-1"></nav>
+      </div>
+
+      <div class="border-t border-[#DDDCD5] p-3 space-y-2.5 bg-[#FAF9F7]">
+        <div class="px-1 flex items-center justify-between text-xs">
+          <span class="flex items-center gap-2 font-medium">
+            <span class="inline-block w-1.5 h-1.5 rounded-full bg-[#2F6F4E]"></span>
+            <span>Sistem Online</span>
+          </span>
+          <span class="text-[11px] text-[#616D70] es-tabular">:8080</span>
+        </div>
+        <button id="btnLogout" type="button" class="w-full px-3 py-2 rounded text-xs font-semibold es-btn-outline flex items-center justify-center gap-2"></button>
+      </div>
+    </aside>
+
+    <div id="sidebarBackdrop" class="hidden fixed inset-0 bg-black/40 z-20 md:hidden"></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 min-w-0 p-4 sm:p-6">
+      <!-- Page header -->
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 mb-5 border-b border-[#DDDCD5]">
+        <div class="min-w-0">
+          <div class="text-xs font-medium text-[#616D70] tracking-wide uppercase">HOME / ADMIN / DATA BARANG</div>
+          <h1 class="text-lg font-bold tracking-tight mt-0.5">Master Data Barang Elektronik</h1>
+          <p class="text-xs text-[#616D70] mt-0.5">Kelola katalog SKU komponen, monitor, keyboard, printer, harga beli/jual, dan stok minimum.</p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <span id="alertBtnLabel" class="px-3 py-1.5 rounded text-xs font-semibold es-badge-amber">Alert Stok: -</span>
+          <button id="btnAddItem" type="button" class="px-3.5 py-1.5 rounded text-xs font-semibold es-btn-primary">
+            + Tambah Barang Baru
+          </button>
+        </div>
+      </div>
+
+      <!-- Error Banner -->
+      <div id="itemsError" class="hidden mb-4 px-4 py-3 rounded text-xs es-badge-red font-medium"></div>
+
+      <!-- Filter Bar -->
+      <div class="es-card p-3.5 mb-4 flex flex-wrap items-center justify-between gap-2.5">
+        <div class="flex flex-wrap items-center gap-2 flex-1 min-w-0">
+          <input id="searchInput" type="text" placeholder="Cari kode SKU atau nama barang..." class="es-input sm:w-72" />
+          <select id="categoryFilter" class="es-input sm:w-56">
+            <option value="ALL">Semua Kategori</option>
+          </select>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="btnRefresh" type="button" class="px-3 py-1.5 rounded text-xs font-medium es-btn-outline">
+            Muat Ulang
+          </button>
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="es-card overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="text-xs uppercase text-[#616D70] bg-[#FAF9F7] border-b border-[#DDDCD5]">
+                <th class="px-3 py-2.5">No</th>
+                <th class="px-3 py-2.5">Kode SKU</th>
+                <th class="px-3 py-2.5">Nama Barang Elektronik</th>
+                <th class="px-3 py-2.5">Kategori</th>
+                <th class="px-3 py-2.5">Satuan</th>
+                <th class="px-3 py-2.5 text-center">Stok</th>
+                <th class="px-3 py-2.5 text-right">Harga Beli</th>
+                <th class="px-3 py-2.5 text-right">Harga Jual</th>
+                <th class="px-3 py-2.5 text-center">Min</th>
+                <th class="px-3 py-2.5 text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="itemsTableBody">
+              <tr>
+                <td colspan="10" class="px-4 py-8 text-center text-xs text-[#616D70]">Memuat katalog barang dari cluster transaction-service...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Pagination Footer -->
+        <div class="px-3.5 py-2.5 border-t border-[#DDDCD5] bg-[#FAF9F7] flex flex-wrap items-center justify-between gap-2 text-xs text-[#616D70]">
+          <span id="paginationInfo">Menampilkan 0 data</span>
+          <div id="paginationControls" class="flex items-center gap-1"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL FORM TAMBAH / EDIT BARANG -->
+  <div id="itemModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+    <div class="es-card w-full max-w-xl max-h-[90vh] flex flex-col overflow-hidden shadow-xl">
+      <div class="px-5 py-3 border-b border-[#DDDCD5] flex items-center justify-between">
+        <h2 id="itemModalTitle" class="font-bold text-sm">Tambah Master Barang</h2>
+        <button id="itemModalClose" type="button" class="px-2.5 py-1 text-xs rounded es-btn-outline">Tutup</button>
+      </div>
+      <form id="itemForm" class="flex flex-col flex-1 overflow-hidden">
+        <div class="p-5 overflow-y-auto space-y-3">
+          <div id="formError" class="hidden px-3 py-2 rounded text-xs es-badge-red font-medium"></div>
+          <input type="hidden" id="fId" />
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <label class="space-y-1">
+              <span class="font-semibold text-[#1B2426]">Kode Barang (SKU) *</span>
+              <input id="fSku" type="text" required maxlength="64" placeholder="ELK-007" class="es-input font-mono" />
+            </label>
+            <label class="space-y-1">
+              <span class="font-semibold text-[#1B2426]">Nama Barang Elektronik *</span>
+              <input id="fName" type="text" required maxlength="255" placeholder="RAM Corsair Vengeance 16GB DDR5" class="es-input" />
+            </label>
+            <label class="space-y-1">
+              <span class="font-semibold text-[#1B2426]">Kategori Barang *</span>
+              <select id="fCategory" required class="es-input"></select>
+            </label>
+            <label class="space-y-1">
+              <span class="font-semibold text-[#1B2426]">Satuan *</span>
+              <select id="fUnit" required class="es-input">
+                <option value="Unit">Unit</option>
+                <option value="Pcs">Pcs</option>
+                <option value="Box">Box</option>
+                <option value="Set">Set</option>
+                <option value="Roll">Roll</option>
+              </select>
+            </label>
+            <label class="space-y-1">
+              <span class="font-semibold text-[#1B2426]">Harga Beli (Rp) *</span>
+              <input id="fPurchasePrice" type="number" required min="0" value="0" class="es-input es-tabular" />
+            </label>
+            <label class="space-y-1">
+              <span class="font-semibold text-[#1B2426]">Harga Jual (Rp) *</span>
+              <input id="fSellingPrice" type="number" required min="0" value="0" class="es-input es-tabular" />
+            </label>
+            <label class="space-y-1">
+              <span class="font-semibold text-[#1B2426]">Stok Awal / Saat Ini</span>
+              <input id="fStock" type="number" min="0" value="0" class="es-input es-tabular" />
+            </label>
+            <label class="space-y-1">
+              <span class="font-semibold text-[#1B2426]">Stok Minimum *</span>
+              <input id="fMinStock" type="number" required min="0" value="5" class="es-input es-tabular" />
+            </label>
+            <label class="space-y-1 sm:col-span-2">
+              <span class="font-semibold text-[#1B2426]">Spesifikasi Ringkas</span>
+              <input id="fSpec" type="text" maxlength="255" placeholder="Contoh: PCIe 4.0 M.2 2280 / 27 Inch QHD 144Hz" class="es-input" />
+            </label>
+          </div>
+        </div>
+        <div class="px-5 py-3 border-t border-[#DDDCD5] bg-[#FAF9F7] flex items-center justify-end gap-2">
+          <button id="itemModalCancel" type="button" class="px-3 py-1.5 rounded text-xs font-medium es-btn-outline">Batal</button>
+          <button id="btnSaveItem" type="submit" class="px-4 py-1.5 rounded text-xs font-semibold es-btn-primary">Simpan Master Barang</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL KONFIRMASI HAPUS -->
+  <div id="deleteModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+    <div class="es-card w-full max-w-md overflow-hidden shadow-xl">
+      <div class="px-5 py-3 border-b border-[#DDDCD5] flex items-center justify-between">
+        <h2 class="font-bold text-sm">Konfirmasi Hapus Barang</h2>
+        <button id="deleteModalClose" type="button" class="px-2 py-1 text-xs rounded es-btn-outline">Tutup</button>
+      </div>
+      <div class="p-5 text-xs text-[#364245]">
+        Apakah Anda yakin ingin menghapus barang <strong id="deleteItemLabel">-</strong>? Data yang sudah terkait transaksi tidak dapat dihapus.
+      </div>
+      <div class="px-5 py-3 border-t border-[#DDDCD5] bg-[#FAF9F7] flex justify-end gap-2">
+        <button id="deleteCancel" type="button" class="px-3 py-1.5 rounded text-xs font-medium es-btn-outline">Batal</button>
+        <button id="deleteConfirm" type="button" class="px-3.5 py-1.5 rounded text-xs font-semibold bg-[#9E2A2B] text-white">Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="esToast" class="hidden fixed bottom-4 right-4 z-50 px-4 py-2.5 rounded shadow-lg text-xs font-semibold es-toast"></div>
+
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/layout.js"></script>
+  <script src="../assets/js/admin/items.js"></script>
+</body>
+</html>
