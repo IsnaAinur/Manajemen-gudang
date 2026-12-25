@@ -123,6 +123,17 @@ return [
             'handler' => NullHandler::class,
         ],
 
+        'distributed_json' => [
+            'driver' => 'monolog',
+            'handler' => StreamHandler::class,
+            'formatter' => Monolog\Formatter\JsonFormatter::class,
+            'with' => [
+                'stream' => env('LOG_CENTRAL_PATH', storage_path('logs/cluster-trace.jsonl')),
+                'useLocking' => true,
+            ],
+            'level' => 'info',
+        ],
+
         'emergency' => [
             'path' => storage_path('logs/laravel.log'),
         ],

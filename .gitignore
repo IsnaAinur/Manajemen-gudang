@@ -6,3 +6,4 @@
 !**/.env.node.example
 logs/*.jsonl
 logs/pids/
+backend/logs/

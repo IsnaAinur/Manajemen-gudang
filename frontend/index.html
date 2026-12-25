@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ElectroStock WMS</title>
+  <script src="assets/js/auth.js"></script>
+  <script>
+    const session = ESAuth.getSession();
+    if (!session) {
+      window.location.replace('auth/login.html');
+    } else if (session.user.role === 'ADMIN') {
+      window.location.replace('admin/dashboard.html');
+    } else {
+      window.location.replace('petugas/dashboard.html');
+    }
+  </script>
+</head>
+<body></body>
+</html>

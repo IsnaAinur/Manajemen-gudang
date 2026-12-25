@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Petugas — ElectroStock</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../assets/css/app.css" />
+</head>
+<body class="min-h-screen flex flex-col">
+  <header class="es-topbar px-4 py-3 flex items-center justify-between gap-3">
+    <div class="flex items-center gap-3">
+      <div class="es-brand-mark w-8 h-8 rounded flex items-center justify-center font-bold text-xs tracking-wider">ES</div>
+      <div>
+        <div class="font-semibold text-sm leading-tight">ElectroStock</div>
+        <div class="text-xs text-[#C7D4D6]">Petugas Gudang</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="flex flex-1">
+    <aside class="es-sidebar hidden md:flex flex-col justify-between">
+      <div class="py-3">
+        <div class="px-4 pb-3 mb-2 border-b border-[#DDDCD5] flex items-center gap-2.5">
+          <div id="sidebarAvatar" class="w-8 h-8 rounded text-[#F4F4F1] text-xs font-bold flex items-center justify-center">AF</div>
+          <div class="min-w-0">
+            <div id="sidebarUserName" class="font-semibold text-xs truncate">Petugas</div>
+            <div id="sidebarUserRole" class="text-[11px] text-[#616D70]">Petugas Gudang</div>
+          </div>
+        </div>
+        <nav id="sidebarNav" class="space-y-4 py-1"></nav>
+      </div>
+      <div class="border-t border-[#DDDCD5] p-3 bg-[#FAF9F7]">
+        <button id="btnLogout" type="button" class="w-full px-3 py-2 rounded text-xs font-semibold es-btn-outline flex items-center justify-center gap-2"></button>
+      </div>
+    </aside>
+
+    <main class="flex-1 p-6">
+      <div class="es-card p-6 max-w-xl es-accent-ochre">
+        <div class="text-xs font-semibold uppercase tracking-wider text-[#616D70]">Area Petugas Gudang</div>
+        <h1 class="text-lg font-bold mt-1">Login Petugas Berhasil</h1>
+        <p class="text-xs text-[#616D70] mt-2 leading-relaxed">
+          Folder hak akses <strong>Petugas</strong> (<code>frontend/petugas/</code>) sudah dipisahkan rapi dari folder <strong>Admin</strong> (<code>frontend/admin/</code>). Fitur lengkap Dashboard & transaksi Petugas dapat dikembangkan pada branch terpisah.
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <div id="esToast" class="hidden fixed bottom-4 right-4 z-50 px-4 py-2.5 rounded shadow-lg text-xs font-semibold es-toast"></div>
+
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/layout.js"></script>
+  <script>
+    const session = window.ESAuth.requireRole('PETUGAS', '../auth/login.html');
+    if (session) {
+      window.ESLayout.renderSidebar({ role: 'PETUGAS', user: session.user, activeId: 'dashboard', alertCount: 0 });
+    }
+  </script>
+</body>
+</html>

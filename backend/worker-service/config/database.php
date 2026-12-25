@@ -64,6 +64,19 @@ return [
             ]) : [],
         ],
 
+        'broker' => [
+            'driver' => 'mysql',
+            'host' => env('DB_BROKER_HOST', '127.0.0.1'),
+            'port' => env('DB_BROKER_PORT', '3306'),
+            'database' => env('DB_BROKER_DATABASE', 'db_broker'),
+            'username' => env('DB_BROKER_USERNAME'),
+            'password' => env('DB_BROKER_PASSWORD'),
+            'charset' => 'utf8mb4',
+            'collation' => 'utf8mb4_unicode_ci',
+            'prefix' => '',
+            'strict' => true,
+        ],
+
         'mariadb' => [
             'driver' => 'mariadb',
             'url' => env('DB_URL'),
