@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Supplier (Petugas) — ElectroStock WMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../assets/css/app.css" />
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- TOP HEADER -->
+  <header class="es-topbar px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-3 min-w-0">
+      <button id="menuToggle" type="button" class="md:hidden px-2.5 py-1 rounded border border-white/25 text-xs font-medium">Menu</button>
+      <div class="es-brand-mark w-8 h-8 rounded flex items-center justify-center font-bold text-xs tracking-wider shrink-0">ES</div>
+      <div class="min-w-0">
+        <div class="font-semibold text-sm leading-tight truncate">ElectroStock WMS — Manajemen Persediaan Gudang Elektronik</div>
+        <div class="text-xs text-[#C7D4D6] leading-tight truncate">PT. ElectroStock Indonesia Jaya · Hak Akses Petugas</div>
+      </div>
+    </div>
+    <div class="flex items-center gap-2 text-xs">
+      <span id="servedByBadge" class="px-2.5 py-1 rounded bg-white/10 border border-white/15 font-mono text-[11px]">Node: -</span>
+      <span id="cidBadge" class="hidden sm:inline-block px-2.5 py-1 rounded bg-white/10 border border-white/15 font-mono text-[11px]">CID: -</span>
+    </div>
+  </header>
+
+  <div class="flex flex-1 relative">
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="es-sidebar shrink-0 flex flex-col justify-between hidden md:flex md:static absolute inset-y-0 left-0 z-30">
+      <div class="flex-1 overflow-y-auto py-3">
+        <div class="px-4 pb-3 mb-2 border-b border-[#DDDCD5] flex items-center gap-2.5">
+          <div id="sidebarAvatar" class="w-8 h-8 rounded text-[#F4F4F1] text-xs font-bold flex items-center justify-center shrink-0">AF</div>
+          <div class="min-w-0 flex-1">
+            <div id="sidebarUserName" class="font-semibold text-xs leading-tight truncate">Petugas</div>
+            <div id="sidebarUserRole" class="text-[11px] font-medium text-[#616D70] mt-0.5">Petugas Gudang</div>
+          </div>
+        </div>
+        <nav id="sidebarNav" class="space-y-4 py-1"></nav>
+      </div>
+
+      <div class="border-t border-[#DDDCD5] p-3 space-y-2.5 bg-[#FAF9F7]">
+        <div class="px-1 flex items-center justify-between text-xs">
+          <span class="flex items-center gap-2 font-medium">
+            <span class="inline-block w-1.5 h-1.5 rounded-full bg-[#2F6F4E]"></span>
+            <span>Sistem Online</span>
+          </span>
+          <span class="text-[11px] text-[#616D70] es-tabular">:8080</span>
+        </div>
+        <button id="btnLogout" type="button" class="w-full px-3 py-2 rounded text-xs font-semibold es-btn-outline flex items-center justify-center gap-2"></button>
+      </div>
+    </aside>
+
+    <div id="sidebarBackdrop" class="hidden fixed inset-0 bg-black/40 z-20 md:hidden"></div>
+
+    <!-- MAIN CONTENT (READ-ONLY FOR PETUGAS) -->
+    <main class="flex-1 min-w-0 p-4 sm:p-6">
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 mb-5 border-b border-[#DDDCD5]">
+        <div class="min-w-0">
+          <div class="text-xs font-medium text-[#616D70] tracking-wide uppercase">HOME / PETUGAS / DATA SUPPLIER</div>
+          <h1 class="text-lg font-bold tracking-tight mt-0.5">Data Supplier / Distributor</h1>
+          <p class="text-xs text-[#616D70] mt-0.5">Direktori vendor penyedia produk elektronik (informasi kontak untuk koordinasi).</p>
+        </div>
+        <span class="px-3 py-1.5 rounded text-xs font-semibold es-badge-slate shrink-0">Akses Lihat Saja</span>
+      </div>
+
+      <!-- Error Banner -->
+      <div id="suppliersError" class="hidden mb-4 px-4 py-3 rounded text-xs es-badge-red font-medium"></div>
+
+      <!-- Search Bar -->
+      <div class="es-card p-3.5 mb-4 flex flex-wrap items-center justify-between gap-2.5">
+        <div class="flex flex-wrap items-center gap-2 flex-1 min-w-0">
+          <input id="searchInput" type="text" placeholder="Cari nama supplier, email, telepon, atau alamat..." class="es-input sm:w-80" />
+          <span id="supplierCountLabel" class="text-xs font-medium text-[#616D70] es-tabular px-1">Memuat supplier...</span>
+        </div>
+        <button id="btnRefresh" type="button" class="px-3 py-1.5 rounded text-xs font-medium es-btn-outline">
+          Muat Ulang
+        </button>
+      </div>
+
+      <!-- Suppliers Card Grid -->
+      <div id="suppliersGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="es-card p-6 col-span-full text-center text-xs text-[#616D70]">
+          Memuat data supplier dari cluster transaction-service...
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Toast -->
+  <div id="esToast" class="hidden fixed bottom-4 right-4 z-50 px-4 py-2.5 rounded shadow-lg text-xs font-semibold es-toast"></div>
+
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/layout.js"></script>
+  <script src="../assets/js/petugas/suppliers.js"></script>
+</body>
+</html>

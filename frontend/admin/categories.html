@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kategori Barang (Admin) — ElectroStock WMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../assets/css/app.css" />
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- TOP HEADER -->
+  <header class="es-topbar px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-3 min-w-0">
+      <button id="menuToggle" type="button" class="md:hidden px-2.5 py-1 rounded border border-white/25 text-xs font-medium">Menu</button>
+      <div class="es-brand-mark w-8 h-8 rounded flex items-center justify-center font-bold text-xs tracking-wider shrink-0">ES</div>
+      <div class="min-w-0">
+        <div class="font-semibold text-sm leading-tight truncate">ElectroStock WMS — Manajemen Persediaan Gudang Elektronik</div>
+        <div class="text-xs text-[#C7D4D6] leading-tight truncate">PT. ElectroStock Indonesia Jaya · Hak Akses Admin</div>
+      </div>
+    </div>
+    <div class="flex items-center gap-2 text-xs">
+      <span id="servedByBadge" class="px-2.5 py-1 rounded bg-white/10 border border-white/15 font-mono text-[11px]">Node: -</span>
+      <span id="cidBadge" class="hidden sm:inline-block px-2.5 py-1 rounded bg-white/10 border border-white/15 font-mono text-[11px]">CID: -</span>
+    </div>
+  </header>
+
+  <div class="flex flex-1 relative">
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="es-sidebar shrink-0 flex flex-col justify-between hidden md:flex md:static absolute inset-y-0 left-0 z-30">
+      <div class="flex-1 overflow-y-auto py-3">
+        <div class="px-4 pb-3 mb-2 border-b border-[#DDDCD5] flex items-center gap-2.5">
+          <div id="sidebarAvatar" class="w-8 h-8 rounded text-[#F4F4F1] text-xs font-bold flex items-center justify-center shrink-0">BS</div>
+          <div class="min-w-0 flex-1">
+            <div id="sidebarUserName" class="font-semibold text-xs leading-tight truncate">Admin</div>
+            <div id="sidebarUserRole" class="text-[11px] font-medium text-[#616D70] mt-0.5">Admin Gudang</div>
+          </div>
+        </div>
+        <nav id="sidebarNav" class="space-y-4 py-1"></nav>
+      </div>
+
+      <div class="border-t border-[#DDDCD5] p-3 space-y-2.5 bg-[#FAF9F7]">
+        <div class="px-1 flex items-center justify-between text-xs">
+          <span class="flex items-center gap-2 font-medium">
+            <span class="inline-block w-1.5 h-1.5 rounded-full bg-[#2F6F4E]"></span>
+            <span>Sistem Online</span>
+          </span>
+          <span class="text-[11px] text-[#616D70] es-tabular">:8080</span>
+        </div>
+        <button id="btnLogout" type="button" class="w-full px-3 py-2 rounded text-xs font-semibold es-btn-outline flex items-center justify-center gap-2"></button>
+      </div>
+    </aside>
+
+    <div id="sidebarBackdrop" class="hidden fixed inset-0 bg-black/40 z-20 md:hidden"></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 min-w-0 p-4 sm:p-6">
+      <!-- Page header -->
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 mb-5 border-b border-[#DDDCD5]">
+        <div class="min-w-0">
+          <div class="text-xs font-medium text-[#616D70] tracking-wide uppercase">HOME / ADMIN / KATEGORI BARANG</div>
+          <h1 class="text-lg font-bold tracking-tight mt-0.5">Kategori Barang Elektronik</h1>
+          <p class="text-xs text-[#616D70] mt-0.5">Pengelompokan jenis barang untuk memudahkan filter dan pengorganisasian stok.</p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <span id="alertBtnLabel" class="px-3 py-1.5 rounded text-xs font-semibold es-badge-amber">Alert Stok: -</span>
+          <button id="btnAddCategory" type="button" class="px-3.5 py-1.5 rounded text-xs font-semibold es-btn-primary">
+            + Tambah Kategori
+          </button>
+        </div>
+      </div>
+
+      <!-- Error Banner -->
+      <div id="categoriesError" class="hidden mb-4 px-4 py-3 rounded text-xs es-badge-red font-medium"></div>
+
+      <!-- Summary & Actions Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-2.5 mb-4">
+        <div id="categoryCountLabel" class="text-xs font-medium text-[#616D70] es-tabular">Memuat daftar kategori...</div>
+        <button id="btnRefresh" type="button" class="px-3 py-1.5 rounded text-xs font-medium es-btn-outline">
+          Muat Ulang
+        </button>
+      </div>
+
+      <!-- Categories Card Grid -->
+      <div id="categoriesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="es-card p-6 col-span-full text-center text-xs text-[#616D70]">
+          Memuat kategori barang dari cluster transaction-service...
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL FORM TAMBAH / EDIT KATEGORI -->
+  <div id="categoryModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+    <div class="es-card w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden shadow-xl">
+      <div class="px-5 py-3 border-b border-[#DDDCD5] flex items-center justify-between">
+        <h2 id="categoryModalTitle" class="font-bold text-sm">Tambah Kategori Barang</h2>
+        <button id="categoryModalClose" type="button" class="px-2.5 py-1 text-xs rounded es-btn-outline">Tutup</button>
+      </div>
+      <form id="categoryForm" class="flex flex-col flex-1 overflow-hidden">
+        <div class="p-5 overflow-y-auto space-y-3 text-xs">
+          <div id="formError" class="hidden px-3 py-2 rounded text-xs es-badge-red font-medium"></div>
+          <input type="hidden" id="fId" />
+          <label class="block space-y-1">
+            <span class="font-semibold text-[#1B2426]">Nama Kategori *</span>
+            <input id="fName" type="text" required maxlength="255" placeholder="Contoh: Jaringan & Networking" class="es-input" />
+          </label>
+          <label class="block space-y-1">
+            <span class="font-semibold text-[#1B2426]">Keterangan Cakupan</span>
+            <textarea id="fDescription" rows="3" maxlength="255" placeholder="Contoh: Router, Switch, Access Point, Modem, Kabel LAN" class="es-input resize-none"></textarea>
+            <span class="block text-[11px] text-[#616D70]">Opsional. Maksimal 255 karakter.</span>
+          </label>
+          <label class="block space-y-1">
+            <span class="font-semibold text-[#1B2426]">Kode Kategori (Opsional)</span>
+            <input id="fCode" type="text" maxlength="50" placeholder="Otomatis dari nama jika dikosongkan" class="es-input font-mono uppercase" />
+            <span class="block text-[11px] text-[#616D70]">Kode unik internal untuk database (contoh: KOMP, MNTR). Kosongkan untuk dibuat otomatis.</span>
+          </label>
+        </div>
+        <div class="px-5 py-3 border-t border-[#DDDCD5] bg-[#FAF9F7] flex items-center justify-end gap-2">
+          <button id="categoryModalCancel" type="button" class="px-3 py-1.5 rounded text-xs font-medium es-btn-outline">Batal</button>
+          <button id="btnSaveCategory" type="submit" class="px-4 py-1.5 rounded text-xs font-semibold es-btn-primary">Simpan Kategori</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL KONFIRMASI HAPUS -->
+  <div id="deleteModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+    <div class="es-card w-full max-w-md overflow-hidden shadow-xl">
+      <div class="px-5 py-3 border-b border-[#DDDCD5] flex items-center justify-between">
+        <h2 class="font-bold text-sm">Konfirmasi Hapus Kategori</h2>
+        <button id="deleteModalClose" type="button" class="px-2 py-1 text-xs rounded es-btn-outline">Tutup</button>
+      </div>
+      <div class="p-5 text-xs text-[#364245] space-y-2.5">
+        <p>Apakah Anda yakin ingin menghapus kategori <strong id="deleteCategoryLabel">-</strong>?</p>
+        <div id="deleteUsageWarning" class="hidden px-3 py-2 rounded es-badge-amber text-[11px] leading-relaxed"></div>
+      </div>
+      <div class="px-5 py-3 border-t border-[#DDDCD5] bg-[#FAF9F7] flex justify-end gap-2">
+        <button id="deleteCancel" type="button" class="px-3 py-1.5 rounded text-xs font-medium es-btn-outline">Batal</button>
+        <button id="deleteConfirm" type="button" class="px-3.5 py-1.5 rounded text-xs font-semibold bg-[#9E2A2B] text-white disabled:opacity-50">Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="esToast" class="hidden fixed bottom-4 right-4 z-50 px-4 py-2.5 rounded shadow-lg text-xs font-semibold es-toast"></div>
+
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/layout.js"></script>
+  <script src="../assets/js/admin/categories.js"></script>
+</body>
+</html>

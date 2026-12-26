@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\V1\Admin\UserController as AdminUserController;
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\HealthController;
 use App\Http\Controllers\Api\V1\Internal\TokenIntrospectionController;
@@ -17,6 +18,16 @@ Route::prefix('v1')->group(function () {
             Route::post('/logout', [AuthController::class, 'logout']);
             Route::get('/me', [AuthController::class, 'me']);
         });
+    });
+
+    // Manajemen akun pengguna khusus ADMIN
+    Route::middleware(['auth.bearer', 'role:ADMIN'])->prefix('users')->group(function () {
+        Route::get('/', [AdminUserController::class, 'index']);
+        Route::get('/{id}', [AdminUserController::class, 'show'])->whereNumber('id');
+        Route::post('/', [AdminUserController::class, 'store']);
+        Route::put('/{id}', [AdminUserController::class, 'update'])->whereNumber('id');
+        Route::patch('/{id}/status', [AdminUserController::class, 'updateStatus'])->whereNumber('id');
+        Route::patch('/{id}/password', [AdminUserController::class, 'resetPassword'])->whereNumber('id');
     });
 
     // Contoh route admin-only (siap diperluas untuk Users CRUD)

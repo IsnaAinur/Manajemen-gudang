@@ -23,16 +23,16 @@ window.ESLayout = (function () {
       name: 'Master Data',
       items: [
         { id: 'items', label: 'Data Barang', href: 'items.html', ready: true },
-        { id: 'categories', label: 'Kategori Barang', href: '#categories', ready: false },
-        { id: 'suppliers', label: 'Data Supplier', href: '#suppliers', ready: false },
-        { id: 'users', label: 'Data Pengguna', href: '#users', ready: false },
+        { id: 'categories', label: 'Kategori Barang', href: 'categories.html', ready: true },
+        { id: 'suppliers', label: 'Data Supplier', href: 'suppliers.html', ready: true },
+        { id: 'users', label: 'Data Pengguna', href: 'users.html', ready: true },
       ],
     },
     {
       name: 'Operasional',
       items: [
-        { id: 'inbound', label: 'Barang Masuk', href: '#inbound', ready: false },
-        { id: 'outbound', label: 'Barang Keluar', href: '#outbound', ready: false },
+        { id: 'inbound', label: 'Barang Masuk', href: 'inbound.html', ready: true },
+        { id: 'outbound', label: 'Barang Keluar', href: 'outbound.html', ready: true },
         { id: 'stocks', label: 'Stok Barang', href: '#stocks', ready: false, showAlertBadge: true },
         { id: 'audit', label: 'Riwayat Transaksi', href: '#audit', ready: false },
       ],
@@ -55,14 +55,14 @@ window.ESLayout = (function () {
       name: 'Katalog',
       items: [
         { id: 'items', label: 'Data Barang', href: '#items', ready: false },
-        { id: 'suppliers', label: 'Data Supplier', href: '#suppliers', ready: false },
+        { id: 'suppliers', label: 'Data Supplier', href: 'suppliers.html', ready: true },
       ],
     },
     {
       name: 'Operasional',
       items: [
-        { id: 'inbound', label: 'Barang Masuk', href: '#inbound', ready: false },
-        { id: 'outbound', label: 'Barang Keluar', href: '#outbound', ready: false },
+        { id: 'inbound', label: 'Barang Masuk', href: 'inbound.html', ready: true },
+        { id: 'outbound', label: 'Barang Keluar', href: 'outbound.html', ready: true },
         { id: 'stocks', label: 'Stok Barang', href: '#stocks', ready: false, showAlertBadge: true },
         { id: 'audit', label: 'Riwayat Transaksi', href: '#audit', ready: false },
       ],
