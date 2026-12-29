@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stok Barang (Petugas) — ElectroStock WMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../assets/css/app.css" />
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- TOP HEADER -->
+  <header class="es-topbar px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-3 min-w-0">
+      <button id="menuToggle" type="button" class="md:hidden px-2.5 py-1 rounded border border-white/25 text-xs font-medium">Menu</button>
+      <div class="es-brand-mark w-8 h-8 rounded flex items-center justify-center font-bold text-xs tracking-wider shrink-0">ES</div>
+      <div class="min-w-0">
+        <div class="font-semibold text-sm leading-tight truncate">ElectroStock WMS — Manajemen Persediaan Gudang Elektronik</div>
+        <div class="text-xs text-[#C7D4D6] leading-tight truncate">PT. ElectroStock Indonesia Jaya · Hak Akses Petugas</div>
+      </div>
+    </div>
+    <div class="flex items-center gap-2 text-xs">
+      <span id="servedByBadge" class="px-2.5 py-1 rounded bg-white/10 border border-white/15 font-mono text-[11px]">Node: -</span>
+      <span id="cidBadge" class="hidden sm:inline-block px-2.5 py-1 rounded bg-white/10 border border-white/15 font-mono text-[11px]">CID: -</span>
+    </div>
+  </header>
+
+  <div class="flex flex-1 relative">
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="es-sidebar shrink-0 flex flex-col justify-between hidden md:flex md:static absolute inset-y-0 left-0 z-30">
+      <div class="flex-1 overflow-y-auto py-3">
+        <div class="px-4 pb-3 mb-2 border-b border-[#DDDCD5] flex items-center gap-2.5">
+          <div id="sidebarAvatar" class="w-8 h-8 rounded text-[#F4F4F1] text-xs font-bold flex items-center justify-center shrink-0">AF</div>
+          <div class="min-w-0 flex-1">
+            <div id="sidebarUserName" class="font-semibold text-xs leading-tight truncate">Petugas</div>
+            <div id="sidebarUserRole" class="text-[11px] font-medium text-[#616D70] mt-0.5">Petugas Gudang</div>
+          </div>
+        </div>
+        <nav id="sidebarNav" class="space-y-4 py-1"></nav>
+      </div>
+
+      <div class="border-t border-[#DDDCD5] p-3 space-y-2.5 bg-[#FAF9F7]">
+        <div class="px-1 flex items-center justify-between text-xs">
+          <span class="flex items-center gap-2 font-medium">
+            <span class="inline-block w-1.5 h-1.5 rounded-full bg-[#2F6F4E]"></span>
+            <span>Sistem Online</span>
+          </span>
+          <span class="text-[11px] text-[#616D70] es-tabular">:8080</span>
+        </div>
+        <button id="btnLogout" type="button" class="w-full px-3 py-2 rounded text-xs font-semibold es-btn-outline flex items-center justify-center gap-2"></button>
+      </div>
+    </aside>
+
+    <div id="sidebarBackdrop" class="hidden fixed inset-0 bg-black/40 z-20 md:hidden"></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 min-w-0 p-4 sm:p-6">
+      <!-- Page header -->
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 mb-5 border-b border-[#DDDCD5]">
+        <div class="min-w-0">
+          <div class="text-xs font-medium text-[#616D70] tracking-wide uppercase">HOME / PETUGAS / STOK BARANG</div>
+          <h1 class="text-lg font-bold tracking-tight mt-0.5">Monitoring Posisi Stok Barang</h1>
+          <p class="text-xs text-[#616D70] mt-0.5">Pantau ketersediaan stok fisik dan peringatan barang menipis sebelum mutasi.</p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="btnOpenAlert" type="button" class="px-3 py-1.5 rounded text-xs font-semibold es-badge-amber flex items-center gap-1.5">
+            <span>!</span>
+            <span id="alertBtnLabel">Alert Stok: 0 Item</span>
+          </button>
+          <button id="btnRefresh" type="button" class="px-3 py-1.5 rounded text-xs font-medium es-btn-outline">
+            Muat Ulang
+          </button>
+        </div>
+      </div>
+
+      <!-- Error Banner -->
+      <div id="stocksError" class="hidden mb-4 px-4 py-3 rounded text-xs es-badge-red font-medium"></div>
+
+      <!-- Summary KPI Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mb-4">
+        <div class="es-card p-4 es-accent-primary">
+          <div class="text-xs font-semibold text-[#616D70] uppercase">Total SKU</div>
+          <div class="mt-1.5 text-2xl font-bold es-tabular" id="kpiTotalSku">-</div>
+        </div>
+        <div class="es-card p-4 es-accent-sage">
+          <div class="text-xs font-semibold text-[#616D70] uppercase">Stok Aman</div>
+          <div class="mt-1.5 text-2xl font-bold es-tabular text-[#2F6F4E]" id="kpiSafeCount">-</div>
+        </div>
+        <div class="es-card p-4 es-accent-ochre">
+          <div class="text-xs font-semibold text-[#616D70] uppercase">Stok Menipis</div>
+          <div class="mt-1.5 text-2xl font-bold es-tabular text-[#B45F2A]" id="kpiLowCount">-</div>
+        </div>
+        <div class="es-card p-4 es-accent-brick">
+          <div class="text-xs font-semibold text-[#616D70] uppercase">Stok Habis</div>
+          <div class="mt-1.5 text-2xl font-bold es-tabular text-[#9E2A2B]" id="kpiOutCount">-</div>
+        </div>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="es-card p-3.5 mb-4 flex flex-wrap items-center justify-between gap-2.5">
+        <div class="flex flex-wrap items-center gap-2 flex-1 min-w-0">
+          <input id="searchInput" type="text" placeholder="Cari kode SKU atau nama barang..." class="es-input sm:w-64" />
+          <select id="categoryFilter" class="es-input sm:w-52">
+            <option value="ALL">Semua Kategori</option>
+          </select>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button id="btnFilterLow" type="button" class="px-3 py-1.5 rounded text-xs font-semibold es-badge-amber">
+            Filter Stok Menipis (<span id="lowFilterCount">0</span>)
+          </button>
+          <button id="btnFilterSafe" type="button" class="px-3 py-1.5 rounded text-xs font-medium es-btn-outline">
+            Stok Aman
+          </button>
+          <button id="btnFilterAll" type="button" class="px-3 py-1.5 rounded text-xs font-semibold es-btn-primary">
+            Semua Status Stok
+          </button>
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="es-card overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="text-xs uppercase text-[#616D70] bg-[#FAF9F7] border-b border-[#DDDCD5]">
+                <th class="px-3 py-2.5">Kode</th>
+                <th class="px-3 py-2.5">Nama Barang Elektronik</th>
+                <th class="px-3 py-2.5">Kategori</th>
+                <th class="px-3 py-2.5">Stok Fisik Saat Ini</th>
+                <th class="px-3 py-2.5">Stok Minimum</th>
+                <th class="px-3 py-2.5">Status Ketersediaan</th>
+              </tr>
+            </thead>
+            <tbody id="stocksTableBody">
+              <tr>
+                <td colspan="6" class="px-4 py-8 text-center text-xs text-[#616D70]">Memuat posisi stok barang dari cluster transaction-service...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Alert Modal -->
+  <div id="alertModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+    <div class="es-card w-full max-w-xl max-h-[85vh] flex flex-col overflow-hidden shadow-xl">
+      <div class="px-5 py-3 border-b border-[#DDDCD5] flex items-center justify-between">
+        <h2 class="font-bold text-sm">Peringatan: Stok Barang Menipis</h2>
+        <button id="alertModalClose" type="button" class="px-2.5 py-1 text-xs rounded es-btn-outline">Tutup</button>
+      </div>
+      <div class="p-5 overflow-y-auto">
+        <p class="text-xs text-[#616D70] mb-3">Daftar barang elektronik yang stok fisiknya telah mencapai atau berada di bawah batas minimum:</p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="text-xs text-[#616D70] uppercase">
+                <th class="pb-2 pr-3">Kode</th>
+                <th class="pb-2 pr-3">Nama Barang</th>
+                <th class="pb-2 pr-3">Sisa Stok</th>
+                <th class="pb-2 pr-3">Batas Min</th>
+                <th class="pb-2">Status</th>
+              </tr>
+            </thead>
+            <tbody id="alertTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="px-5 py-3 border-t border-[#DDDCD5] bg-[#FAF9F7] flex justify-end gap-2">
+        <button id="alertModalDismiss" type="button" class="px-3 py-1.5 rounded text-xs font-medium es-btn-outline">Tutup</button>
+        <button id="alertApplyLow" type="button" class="px-3.5 py-1.5 rounded text-xs font-semibold es-btn-primary">Tampilkan Stok Menipis</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="esToast" class="hidden fixed bottom-4 right-4 z-50 px-4 py-2.5 rounded shadow-lg text-xs font-semibold es-toast"></div>
+
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/layout.js"></script>
+  <script src="../assets/js/stocks-view.js"></script>
+  <script src="../assets/js/petugas/stocks.js"></script>
+</body>
+</html>

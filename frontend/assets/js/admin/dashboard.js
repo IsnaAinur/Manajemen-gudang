@@ -74,13 +74,6 @@
   function renderAlerts(alerts) {
     currentAlerts = alerts || [];
     document.getElementById('alertBtnLabel').textContent = `Alert Stok: ${currentAlerts.length} Item`;
-    const box = document.getElementById('alertSummaryBox');
-    if (currentAlerts.length > 0) {
-      box.innerHTML = `<strong>[ALERT]</strong> ${currentAlerts.length} SKU berada di bawah batas stok minimum.`;
-      box.classList.remove('hidden');
-    } else {
-      box.classList.add('hidden');
-    }
 
     window.ESLayout.renderSidebar({
       role: 'ADMIN',
@@ -111,8 +104,10 @@
       const res = await window.ESApi.request('/admin/dashboard/summary');
       const data = res.data;
 
-      document.getElementById('servedByBadge').textContent = `Node: ${res.servedBy}`;
-      document.getElementById('cidBadge').textContent = `CID: ${res.correlationId}`;
+      const servedByEl = document.getElementById('servedByBadge');
+      if (servedByEl) servedByEl.textContent = `Node: ${res.servedBy}`;
+      const cidEl = document.getElementById('cidBadge');
+      if (cidEl) cidEl.textContent = `CID: ${res.correlationId}`;
 
       document.getElementById('kpiSku').textContent = data.kpis?.total_sku ?? 0;
       document.getElementById('kpiCategories').textContent = data.kpis?.total_categories ?? 0;
@@ -147,14 +142,20 @@
     loadDashboard();
     window.ESLayout.showToast('Dashboard diperbarui dari worker-service.');
   });
-  document.getElementById('menuToggle').addEventListener('click', () => {
-    document.getElementById('sidebar').classList.toggle('hidden');
-    document.getElementById('sidebarBackdrop').classList.toggle('hidden');
-  });
-  document.getElementById('sidebarBackdrop').addEventListener('click', () => {
-    document.getElementById('sidebar').classList.add('hidden');
-    document.getElementById('sidebarBackdrop').classList.add('hidden');
-  });
+  const menuToggle = document.getElementById('menuToggle');
+  if (menuToggle) {
+    menuToggle.addEventListener('click', () => {
+      document.getElementById('sidebar').classList.toggle('hidden');
+      document.getElementById('sidebarBackdrop').classList.toggle('hidden');
+    });
+  }
+  const sidebarBackdrop = document.getElementById('sidebarBackdrop');
+  if (sidebarBackdrop) {
+    sidebarBackdrop.addEventListener('click', () => {
+      document.getElementById('sidebar').classList.add('hidden');
+      sidebarBackdrop.classList.add('hidden');
+    });
+  }
 
   loadDashboard();
 })();

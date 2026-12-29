@@ -33,8 +33,8 @@ window.ESLayout = (function () {
       items: [
         { id: 'inbound', label: 'Barang Masuk', href: 'inbound.html', ready: true },
         { id: 'outbound', label: 'Barang Keluar', href: 'outbound.html', ready: true },
-        { id: 'stocks', label: 'Stok Barang', href: '#stocks', ready: false, showAlertBadge: true },
-        { id: 'audit', label: 'Riwayat Transaksi', href: '#audit', ready: false },
+        { id: 'stocks', label: 'Stok Barang', href: 'stocks.html', ready: true, showAlertBadge: true },
+        { id: 'audit', label: 'Riwayat Transaksi', href: 'audit.html', ready: true },
       ],
     },
     {
@@ -63,8 +63,8 @@ window.ESLayout = (function () {
       items: [
         { id: 'inbound', label: 'Barang Masuk', href: 'inbound.html', ready: true },
         { id: 'outbound', label: 'Barang Keluar', href: 'outbound.html', ready: true },
-        { id: 'stocks', label: 'Stok Barang', href: '#stocks', ready: false, showAlertBadge: true },
-        { id: 'audit', label: 'Riwayat Transaksi', href: '#audit', ready: false },
+        { id: 'stocks', label: 'Stok Barang', href: 'stocks.html', ready: true, showAlertBadge: true },
+        { id: 'audit', label: 'Riwayat Transaksi', href: 'audit.html', ready: true },
       ],
     },
     {
