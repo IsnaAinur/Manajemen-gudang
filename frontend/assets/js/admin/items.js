@@ -96,26 +96,26 @@
       }
       showError(`Gagal memuat data barang: ${err.message} (Pastikan Gateway :8080, Auth :8000, & TX Node :8001–8003 aktif.)`);
       document.getElementById('itemsTableBody').innerHTML =
-        '<tr><td colspan="10" class="px-4 py-8 text-center text-xs text-[#9E2A2B]">Tidak dapat terhubung ke layanan transaksi.</td></tr>';
+        '<tr><td colspan="10" class="px-4 py-8 text-center text-xs text-[#A32A29]">Tidak dapat terhubung ke layanan transaksi.</td></tr>';
     }
   }
 
   function renderTable(list, pagination) {
     const tbody = document.getElementById('itemsTableBody');
     if (!list.length) {
-      tbody.innerHTML = '<tr><td colspan="10" class="px-4 py-8 text-center text-xs text-[#616D70]">Belum ada data barang yang sesuai filter.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="10" class="px-4 py-8 text-center text-xs text-[#5E716A]">Belum ada data barang yang sesuai filter.</td></tr>';
       return;
     }
 
     const offset = ((pagination?.current_page || 1) - 1) * (pagination?.per_page || 10);
     tbody.innerHTML = list.map((item, idx) => {
       const lowCls = item.is_low_stock ? 'es-badge-red' : 'es-badge-green';
-      return `<tr class="border-t border-[#DDDCD5] hover:bg-black/[0.015]">
+      return `<tr class="border-t border-[#DCE3DE] hover:bg-black/[0.015]">
         <td class="px-3 py-2.5 text-xs es-tabular">${offset + idx + 1}</td>
-        <td class="px-3 py-2.5 text-xs font-mono font-semibold text-[#1E3A3F]">${esc(item.sku)}</td>
+        <td class="px-3 py-2.5 text-xs font-mono font-semibold text-[#145344]">${esc(item.sku)}</td>
         <td class="px-3 py-2.5 text-xs">
-          <div class="font-semibold text-[#1B2426]">${esc(item.name)}</div>
-          <div class="text-[11px] text-[#616D70]">${esc(item.spec_note || '-')}</div>
+          <div class="font-semibold text-[#13201C]">${esc(item.name)}</div>
+          <div class="text-[11px] text-[#5E716A]">${esc(item.spec_note || '-')}</div>
         </td>
         <td class="px-3 py-2.5 text-xs">${esc(item.category_name)}</td>
         <td class="px-3 py-2.5 text-xs">${esc(item.unit)}</td>

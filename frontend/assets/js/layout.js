@@ -40,8 +40,8 @@ window.ESLayout = (function () {
     {
       name: 'Laporan & Akun',
       items: [
-        { id: 'reports', label: 'Laporan & Cetak', href: '#reports', ready: false },
-        { id: 'profile', label: 'Profil Admin', href: '#profile', ready: false },
+        { id: 'reports', label: 'Laporan & Cetak', href: 'reports.html', ready: true },
+        { id: 'profile', label: 'Profil Admin', href: 'profile.html', ready: true },
       ],
     },
   ];
@@ -100,22 +100,25 @@ window.ESLayout = (function () {
     if (navEl) {
       navEl.innerHTML = groups.map(g => `
         <div>
-          <div class="px-4 pb-1 text-[11px] font-semibold uppercase tracking-wider text-[#616D70]">${g.name}</div>
+          <div class="px-4 pb-1 text-[11px] font-semibold uppercase tracking-wider text-[#5E716A]">${g.name}</div>
           <div class="space-y-0.5">
             ${g.items.map(item => {
               const active = item.id === activeId;
               const badge = (item.showAlertBadge && alertCount > 0)
                 ? `<span class="es-count-pill text-[11px] font-semibold px-1.5 py-0.5 rounded-full leading-none es-tabular">${alertCount}</span>`
                 : '';
+              const dot = active
+                ? `<span class="w-1.5 h-1.5 rounded-full bg-[#EBD08A] shrink-0 shadow-[0_0_8px_rgba(235,208,138,0.8)]"></span>`
+                : '';
               const clickAttr = item.ready
                 ? `href="${item.href}"`
                 : `href="#" onclick="event.preventDefault(); ESLayout.showToast('Modul ${item.label} dikerjakan pada branch fitur berikutnya.');"`;
-              return `<a ${clickAttr} class="w-full px-4 py-2 text-xs flex items-center justify-between gap-2 transition ${active ? 'es-nav-active' : 'es-nav-item'}">
+              return `<a ${clickAttr} class="w-auto px-3.5 py-2 text-xs flex items-center justify-between gap-2 ${active ? 'es-nav-active' : 'es-nav-item'}">
                 <span class="flex items-center gap-2.5 min-w-0">
-                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICONS[item.id] || ''}</svg>
+                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${ICONS[item.id] || ''}</svg>
                   <span class="truncate">${item.label}</span>
                 </span>
-                ${badge}
+                ${badge || dot}
               </a>`;
             }).join('')}
           </div>
@@ -126,7 +129,9 @@ window.ESLayout = (function () {
     const avatar = document.getElementById('sidebarAvatar');
     if (avatar) {
       avatar.textContent = initials(user.name);
-      avatar.style.background = isAdmin ? '#1E3A3F' : '#B45F2A';
+      avatar.style.background = isAdmin
+        ? 'linear-gradient(135deg, #EBD08A 0%, #C2963C 100%)'
+        : 'linear-gradient(135deg, #6EE7B7 0%, #1B7A5E 100%)';
     }
     const nameEl = document.getElementById('sidebarUserName');
     if (nameEl) nameEl.textContent = user.name;
@@ -137,6 +142,22 @@ window.ESLayout = (function () {
     if (logoutBtn) {
       logoutBtn.innerHTML = `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICONS.logout}</svg><span>Keluar</span>`;
       logoutBtn.onclick = () => window.ESAuth.logout('../auth/login.html');
+    }
+
+    // Rapikan header atas agar lebih ringkas, bersih, dan proporsional
+    const topbar = document.querySelector('.es-topbar');
+    if (topbar && !topbar.dataset.esRefined) {
+      const titleEl = topbar.querySelector('.font-semibold.text-sm');
+      const subEl = topbar.querySelector('.text-xs');
+      if (titleEl) {
+        titleEl.innerHTML = `<span>ElectroStock</span><span class="ml-2 px-1.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-[#E2C374]/20 text-[#EBD08A] border border-[#E2C374]/35 align-middle">WMS</span>`;
+      }
+      if (subEl) {
+        subEl.textContent = isAdmin
+          ? 'PT. ElectroStock Indonesia Jaya · Admin Portal'
+          : 'PT. ElectroStock Indonesia Jaya · Petugas Portal';
+      }
+      topbar.dataset.esRefined = '1';
     }
   }
 

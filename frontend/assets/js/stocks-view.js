@@ -46,9 +46,9 @@ window.ESStocksView = (function () {
     }
 
     function barColorClass(item) {
-      if (item.stock === 0) return 'bg-[#9E2A2B]';
-      if (item.is_low_stock) return 'bg-[#B45F2A]';
-      return 'bg-[#2F6F4E]';
+      if (item.stock === 0) return 'bg-[#A32A29]';
+      if (item.is_low_stock) return 'bg-[#C59B43]';
+      return 'bg-[#1B6B56]';
     }
 
     function updateFilterButtons() {
@@ -99,7 +99,7 @@ window.ESStocksView = (function () {
       const showRecommendation = role === 'ADMIN';
       const colSpan = showRecommendation ? 7 : 6;
       if (!list.length) {
-        tbody.innerHTML = `<tr><td colspan="${colSpan}" class="px-4 py-8 text-center text-xs text-[#616D70]">Tidak ada data stok barang yang sesuai filter.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="${colSpan}" class="px-4 py-8 text-center text-xs text-[#5E716A]">Tidak ada data stok barang yang sesuai filter.</td></tr>`;
         return;
       }
 
@@ -107,21 +107,21 @@ window.ESStocksView = (function () {
         const ratio = item.min_stock > 0
           ? Math.min(100, Math.round((item.stock / (item.min_stock * 2)) * 100))
           : (item.stock > 0 ? 100 : 0);
-        const qtyColor = item.is_low_stock ? 'text-[#9E2A2B]' : 'text-[#2F6F4E]';
+        const qtyColor = item.is_low_stock ? 'text-[#A32A29]' : 'text-[#1B6B56]';
         const recCell = showRecommendation
-          ? `<td class="px-3 py-2.5 text-xs ${item.is_low_stock ? 'font-semibold text-[#1B2426]' : 'text-[#616D70]'}">${esc(item.recommendation)}</td>`
+          ? `<td class="px-3 py-2.5 text-xs ${item.is_low_stock ? 'font-semibold text-[#13201C]' : 'text-[#5E716A]'}">${esc(item.recommendation)}</td>`
           : '';
 
-        return `<tr class="border-t border-[#DDDCD5] hover:bg-black/[0.015]">
-          <td class="px-3 py-2.5 text-xs font-mono font-semibold text-[#1E3A3F]">${esc(item.sku)}</td>
+        return `<tr class="border-t border-[#DCE3DE] hover:bg-black/[0.015]">
+          <td class="px-3 py-2.5 text-xs font-mono font-semibold text-[#145344]">${esc(item.sku)}</td>
           <td class="px-3 py-2.5 text-xs">
-            <div class="font-semibold text-[#1B2426]">${esc(item.name)}</div>
-            <div class="text-[11px] text-[#616D70]">${esc(item.spec_note || '-')}</div>
+            <div class="font-semibold text-[#13201C]">${esc(item.name)}</div>
+            <div class="text-[11px] text-[#5E716A]">${esc(item.spec_note || '-')}</div>
           </td>
           <td class="px-3 py-2.5 text-xs">${esc(item.category_name)}</td>
           <td class="px-3 py-2.5 text-xs">
             <div class="font-bold es-tabular ${qtyColor}">${item.stock} ${esc(item.unit)}</div>
-            <div class="w-24 h-1.5 rounded bg-[#E6E5DE] mt-1 overflow-hidden">
+            <div class="w-24 h-1.5 rounded bg-[#E1E8E3] mt-1 overflow-hidden">
               <div class="h-full ${barColorClass(item)}" style="width:${ratio}%"></div>
             </div>
           </td>
@@ -138,16 +138,16 @@ window.ESStocksView = (function () {
       const tbody = document.getElementById('alertTableBody');
       if (!tbody) return;
       if (!cachedLowItems.length) {
-        tbody.innerHTML = '<tr><td colspan="5" class="py-6 text-center text-xs text-[#616D70]">Seluruh stok barang berada dalam batas aman.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="5" class="py-6 text-center text-xs text-[#5E716A]">Seluruh stok barang berada dalam batas aman.</td></tr>';
         return;
       }
 
       tbody.innerHTML = cachedLowItems.map((item) => `
-        <tr class="border-t border-[#DDDCD5]">
+        <tr class="border-t border-[#DCE3DE]">
           <td class="py-2 pr-3 font-mono text-xs font-semibold">${esc(item.sku)}</td>
           <td class="py-2 pr-3 text-xs font-medium">${esc(item.name)}</td>
-          <td class="py-2 pr-3 text-xs font-bold text-[#9E2A2B] es-tabular">${item.stock} ${esc(item.unit)}</td>
-          <td class="py-2 pr-3 text-xs text-[#616D70] es-tabular">${item.min_stock} ${esc(item.unit)}</td>
+          <td class="py-2 pr-3 text-xs font-bold text-[#A32A29] es-tabular">${item.stock} ${esc(item.unit)}</td>
+          <td class="py-2 pr-3 text-xs text-[#5E716A] es-tabular">${item.min_stock} ${esc(item.unit)}</td>
           <td class="py-2 text-xs">
             <span class="px-2 py-0.5 rounded font-semibold ${statusBadgeClass(item.status)}">${esc(item.status)}</span>
           </td>
@@ -199,7 +199,7 @@ window.ESStocksView = (function () {
         const colSpan = role === 'ADMIN' ? 7 : 6;
         showError(`Gagal memuat stok barang: ${err.message} (Pastikan Gateway :8080, Auth :8000, & TX Node :8001–8003 aktif.)`);
         document.getElementById('stocksTableBody').innerHTML =
-          `<tr><td colspan="${colSpan}" class="px-4 py-8 text-center text-xs text-[#9E2A2B]">Tidak dapat terhubung ke layanan transaksi.</td></tr>`;
+          `<tr><td colspan="${colSpan}" class="px-4 py-8 text-center text-xs text-[#A32A29]">Tidak dapat terhubung ke layanan transaksi.</td></tr>`;
       }
     }
 

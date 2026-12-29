@@ -47,10 +47,10 @@ window.ESAuditView = (function () {
     }
 
     function deltaColor(category) {
-      if (category === 'INBOUND') return 'text-[#2F6F4E]';
-      if (category === 'OUTBOUND') return 'text-[#B45F2A]';
-      if (category === 'CANCEL') return 'text-[#9E2A2B]';
-      return 'text-[#1B2426]';
+      if (category === 'INBOUND') return 'text-[#1B6B56]';
+      if (category === 'OUTBOUND') return 'text-[#C59B43]';
+      if (category === 'CANCEL') return 'text-[#A32A29]';
+      return 'text-[#13201C]';
     }
 
     function updateTypeButtons() {
@@ -65,11 +65,11 @@ window.ESAuditView = (function () {
         if (!btn) return;
         const active = currentType === key;
         if (key === 'INBOUND' && active) {
-          btn.className = 'px-3 py-1.5 rounded text-xs font-semibold bg-[#2F6F4E] text-white border border-[#2F6F4E]';
+          btn.className = 'px-3 py-1.5 rounded text-xs font-semibold bg-[#1B6B56] text-white border border-[#1B6B56]';
         } else if (key === 'OUTBOUND' && active) {
           btn.className = 'px-3 py-1.5 rounded text-xs font-semibold es-btn-ochre';
         } else if (key === 'CANCEL' && active) {
-          btn.className = 'px-3 py-1.5 rounded text-xs font-semibold bg-[#9E2A2B] text-white border border-[#9E2A2B]';
+          btn.className = 'px-3 py-1.5 rounded text-xs font-semibold bg-[#A32A29] text-white border border-[#A32A29]';
         } else {
           btn.className = active
             ? 'px-3 py-1.5 rounded text-xs font-semibold es-btn-primary'
@@ -93,20 +93,20 @@ window.ESAuditView = (function () {
     function renderTable(list) {
       const tbody = document.getElementById('auditTableBody');
       if (!list.length) {
-        tbody.innerHTML = '<tr><td colspan="7" class="px-4 py-8 text-center text-xs text-[#616D70]">Tidak ada riwayat transaksi yang sesuai filter.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="7" class="px-4 py-8 text-center text-xs text-[#5E716A]">Tidak ada riwayat transaksi yang sesuai filter.</td></tr>';
         return;
       }
 
       tbody.innerHTML = list.map((row) => `
-        <tr class="border-t border-[#DDDCD5] hover:bg-black/[0.015]">
+        <tr class="border-t border-[#DCE3DE] hover:bg-black/[0.015]">
           <td class="px-3 py-2.5 text-xs es-tabular whitespace-nowrap">${esc(row.occurred_at)}</td>
           <td class="px-3 py-2.5 text-xs whitespace-nowrap">
             <span class="px-2 py-0.5 rounded font-semibold ${badgeClass(row.event_category)}">${esc(row.event_label)}</span>
           </td>
-          <td class="px-3 py-2.5 text-xs font-mono font-semibold text-[#1E3A3F] whitespace-nowrap">${esc(row.tx_number)}</td>
+          <td class="px-3 py-2.5 text-xs font-mono font-semibold text-[#145344] whitespace-nowrap">${esc(row.tx_number)}</td>
           <td class="px-3 py-2.5 text-xs">
-            <div class="font-semibold text-[#1B2426]">${esc(row.item_name)}</div>
-            <div class="text-[11px] text-[#616D70] font-mono">${esc(row.item_sku)} · CID: ${esc(row.correlation_id)}</div>
+            <div class="font-semibold text-[#13201C]">${esc(row.item_name)}</div>
+            <div class="text-[11px] text-[#5E716A] font-mono">${esc(row.item_sku)} · CID: ${esc(row.correlation_id)}</div>
           </td>
           <td class="px-3 py-2.5 text-xs font-bold es-tabular whitespace-nowrap ${deltaColor(row.event_category)}">${esc(row.qty_delta)}</td>
           <td class="px-3 py-2.5 text-xs">${esc(row.counterparty)}</td>
@@ -194,7 +194,7 @@ window.ESAuditView = (function () {
         }
         showError(`Gagal memuat riwayat transaksi: ${err.message} (Pastikan Gateway :8080, Auth :8000, & Worker :8004 aktif.)`);
         document.getElementById('auditTableBody').innerHTML =
-          '<tr><td colspan="7" class="px-4 py-8 text-center text-xs text-[#9E2A2B]">Tidak dapat terhubung ke layanan audit.</td></tr>';
+          '<tr><td colspan="7" class="px-4 py-8 text-center text-xs text-[#A32A29]">Tidak dapat terhubung ke layanan audit.</td></tr>';
       }
     }
 

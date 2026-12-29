@@ -70,7 +70,7 @@
     if (status && status !== 'ALL') params.set('status', status);
 
     const tbody = document.getElementById('outboundTableBody');
-    tbody.innerHTML = '<tr><td colspan="9" class="px-4 py-8 text-center text-xs text-[#616D70]">Memuat riwayat barang keluar...</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="9" class="px-4 py-8 text-center text-xs text-[#5E716A]">Memuat riwayat barang keluar...</td></tr>';
 
     try {
       const res = await window.ESApi.request(`/outbound?${params.toString()}`);
@@ -85,40 +85,40 @@
         return;
       }
       showError(`Gagal memuat transaksi barang keluar: ${err.message}`);
-      tbody.innerHTML = '<tr><td colspan="9" class="px-4 py-8 text-center text-xs text-[#9E2A2B]">Tidak dapat terhubung ke layanan transaksi.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="9" class="px-4 py-8 text-center text-xs text-[#A32A29]">Tidak dapat terhubung ke layanan transaksi.</td></tr>';
     }
   }
 
   function renderTable(list, pagination) {
     const tbody = document.getElementById('outboundTableBody');
     if (!list.length) {
-      tbody.innerHTML = '<tr><td colspan="9" class="px-4 py-8 text-center text-xs text-[#616D70]">Belum ada transaksi barang keluar yang sesuai filter.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="9" class="px-4 py-8 text-center text-xs text-[#5E716A]">Belum ada transaksi barang keluar yang sesuai filter.</td></tr>';
       return;
     }
 
     const offset = ((pagination?.current_page || 1) - 1) * (pagination?.per_page || 10);
     tbody.innerHTML = list.map((tx, idx) => {
       const isCancelled = tx.status === 'CANCELLED';
-      const rowCls = isCancelled ? 'bg-[#FAF9F7] opacity-75' : 'hover:bg-black/[0.015]';
+      const rowCls = isCancelled ? 'bg-[#F6F8F6] opacity-75' : 'hover:bg-black/[0.015]';
       const statusBadge = isCancelled
         ? '<span class="ml-1.5 px-1.5 py-0.5 rounded text-[10px] font-semibold es-badge-red">BATAL</span>'
         : '<span class="ml-1.5 px-1.5 py-0.5 rounded text-[10px] font-semibold es-badge-green">AKTIF</span>';
 
       return `
-        <tr class="border-t border-[#DDDCD5] ${rowCls}">
+        <tr class="border-t border-[#DCE3DE] ${rowCls}">
           <td class="px-3 py-2.5 text-xs es-tabular">${offset + idx + 1}</td>
           <td class="px-3 py-2.5 text-xs whitespace-nowrap">
-            <span class="font-mono font-semibold text-[#1E3A3F]">${esc(tx.reference_code)}</span>
+            <span class="font-mono font-semibold text-[#145344]">${esc(tx.reference_code)}</span>
             ${statusBadge}
           </td>
           <td class="px-3 py-2.5 text-xs whitespace-nowrap es-tabular">${esc(formatDate(tx.transaction_date))}</td>
           <td class="px-3 py-2.5 text-xs">${esc(tx.destination)}</td>
           <td class="px-3 py-2.5 text-xs">
-            <div class="font-semibold text-[#1B2426]">${esc(tx.item_name)}</div>
-            <div class="text-[11px] font-mono text-[#616D70]">${esc(tx.item_sku)}</div>
+            <div class="font-semibold text-[#13201C]">${esc(tx.item_name)}</div>
+            <div class="text-[11px] font-mono text-[#5E716A]">${esc(tx.item_sku)}</div>
           </td>
           <td class="px-3 py-2.5 text-xs text-center font-semibold es-tabular">${tx.qty} ${esc(tx.item_unit)}</td>
-          <td class="px-3 py-2.5 text-xs text-[#616D70]">${esc(tx.document_number || '-')}</td>
+          <td class="px-3 py-2.5 text-xs text-[#5E716A]">${esc(tx.document_number || '-')}</td>
           <td class="px-3 py-2.5 text-xs">${esc(tx.actor_name)}</td>
           <td class="px-3 py-2.5 text-xs text-right whitespace-nowrap">
             <button type="button" data-detail="${tx.id}" class="px-2.5 py-1 rounded es-btn-outline">Detail</button>
@@ -160,7 +160,7 @@
 
   async function openDetailModal(id) {
     const content = document.getElementById('detailContent');
-    content.innerHTML = '<div class="py-6 text-center text-[#616D70]">Memuat detail transaksi...</div>';
+    content.innerHTML = '<div class="py-6 text-center text-[#5E716A]">Memuat detail transaksi...</div>';
     document.getElementById('detailModal').classList.remove('hidden');
 
     try {
@@ -170,10 +170,10 @@
       const isCancelled = tx.status === 'CANCELLED';
 
       content.innerHTML = `
-        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#DDDCD5]">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#DCE3DE]">
           <div>
-            <div class="text-[11px] text-[#616D70] uppercase font-semibold">Nomor Transaksi</div>
-            <div class="font-mono text-sm font-bold text-[#1E3A3F]">${esc(tx.reference_code)}</div>
+            <div class="text-[11px] text-[#5E716A] uppercase font-semibold">Nomor Transaksi</div>
+            <div class="font-mono text-sm font-bold text-[#145344]">${esc(tx.reference_code)}</div>
           </div>
           <span class="px-2.5 py-1 rounded text-[11px] font-semibold ${isCancelled ? 'es-badge-red' : 'es-badge-green'}">
             ${isCancelled ? 'DIBATALKAN' : 'AKTIF'}
@@ -182,31 +182,31 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <div class="text-[11px] text-[#616D70]">Tanggal Keluar</div>
+            <div class="text-[11px] text-[#5E716A]">Tanggal Keluar</div>
             <div class="font-semibold">${esc(formatDate(tx.transaction_date))}</div>
           </div>
           <div>
-            <div class="text-[11px] text-[#616D70]">Petugas Pencatat</div>
+            <div class="text-[11px] text-[#5E716A]">Petugas Pencatat</div>
             <div class="font-semibold">${esc(tx.actor_name)}</div>
           </div>
           <div>
-            <div class="text-[11px] text-[#616D70]">Tujuan Pengiriman / Penerima</div>
+            <div class="text-[11px] text-[#5E716A]">Tujuan Pengiriman / Penerima</div>
             <div class="font-semibold">${esc(tx.destination)}</div>
           </div>
           <div>
-            <div class="text-[11px] text-[#616D70]">Barang Elektronik</div>
+            <div class="text-[11px] text-[#5E716A]">Barang Elektronik</div>
             <div class="font-semibold">${esc(tx.item_name)}</div>
-            <div class="text-[11px] font-mono text-[#616D70]">${esc(tx.item_sku)}</div>
+            <div class="text-[11px] font-mono text-[#5E716A]">${esc(tx.item_sku)}</div>
           </div>
         </div>
 
-        <div class="rounded border border-[#DDDCD5] bg-[#FAF9F7] p-3 grid grid-cols-2 gap-2">
+        <div class="rounded border border-[#DCE3DE] bg-[#F6F8F6] p-3 grid grid-cols-2 gap-2">
           <div>
-            <div class="text-[11px] text-[#616D70]">Jumlah Keluar</div>
-            <div class="font-bold text-[#1E3A3F] es-tabular">${tx.qty} ${esc(tx.item_unit)}</div>
+            <div class="text-[11px] text-[#5E716A]">Jumlah Keluar</div>
+            <div class="font-bold text-[#145344] es-tabular">${tx.qty} ${esc(tx.item_unit)}</div>
           </div>
           <div>
-            <div class="text-[11px] text-[#616D70]">Nomor Dokumen / Keterangan</div>
+            <div class="text-[11px] text-[#5E716A]">Nomor Dokumen / Keterangan</div>
             <div class="font-semibold">${esc(tx.document_number || '-')}</div>
           </div>
         </div>

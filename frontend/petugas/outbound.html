@@ -15,7 +15,7 @@
       <div class="es-brand-mark w-8 h-8 rounded flex items-center justify-center font-bold text-xs tracking-wider shrink-0">ES</div>
       <div class="min-w-0">
         <div class="font-semibold text-sm leading-tight truncate">ElectroStock WMS — Manajemen Persediaan Gudang Elektronik</div>
-        <div class="text-xs text-[#C7D4D6] leading-tight truncate">PT. ElectroStock Indonesia Jaya · Hak Akses Petugas</div>
+        <div class="text-xs text-[#C7D7CE] leading-tight truncate">PT. ElectroStock Indonesia Jaya · Hak Akses Petugas</div>
       </div>
     </div>
     <div class="flex items-center gap-2 text-xs">
@@ -28,23 +28,23 @@
     <!-- SIDEBAR -->
     <aside id="sidebar" class="es-sidebar shrink-0 flex flex-col justify-between hidden md:flex md:static absolute inset-y-0 left-0 z-30">
       <div class="flex-1 overflow-y-auto py-3">
-        <div class="px-4 pb-3 mb-2 border-b border-[#DDDCD5] flex items-center gap-2.5">
-          <div id="sidebarAvatar" class="w-8 h-8 rounded text-[#F4F4F1] text-xs font-bold flex items-center justify-center shrink-0">AF</div>
+        <div class="px-4 pb-3 mb-2 border-b border-[#DCE3DE] flex items-center gap-2.5">
+          <div id="sidebarAvatar" class="w-8 h-8 rounded text-[#F6F8F6] text-xs font-bold flex items-center justify-center shrink-0">AF</div>
           <div class="min-w-0 flex-1">
             <div id="sidebarUserName" class="font-semibold text-xs leading-tight truncate">Petugas</div>
-            <div id="sidebarUserRole" class="text-[11px] font-medium text-[#616D70] mt-0.5">Petugas Gudang</div>
+            <div id="sidebarUserRole" class="text-[11px] font-medium text-[#5E716A] mt-0.5">Petugas Gudang</div>
           </div>
         </div>
         <nav id="sidebarNav" class="space-y-4 py-1"></nav>
       </div>
 
-      <div class="border-t border-[#DDDCD5] p-3 space-y-2.5 bg-[#FAF9F7]">
+      <div class="border-t border-[#DCE3DE] p-3 space-y-2.5 bg-[#F6F8F6]">
         <div class="px-1 flex items-center justify-between text-xs">
           <span class="flex items-center gap-2 font-medium">
-            <span class="inline-block w-1.5 h-1.5 rounded-full bg-[#2F6F4E]"></span>
+            <span class="inline-block w-1.5 h-1.5 rounded-full bg-[#1B6B56]"></span>
             <span>Sistem Online</span>
           </span>
-          <span class="text-[11px] text-[#616D70] es-tabular">:8080</span>
+          <span class="text-[11px] text-[#5E716A] es-tabular">:8080</span>
         </div>
         <button id="btnLogout" type="button" class="w-full px-3 py-2 rounded text-xs font-semibold es-btn-outline flex items-center justify-center gap-2"></button>
       </div>
@@ -54,11 +54,11 @@
 
     <!-- MAIN CONTENT (PETUGAS CRUD & BATAL) -->
     <main class="flex-1 min-w-0 p-4 sm:p-6">
-      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 mb-5 border-b border-[#DDDCD5]">
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 mb-5 border-b border-[#DCE3DE]">
         <div class="min-w-0">
-          <div class="text-xs font-medium text-[#616D70] tracking-wide uppercase">HOME / PETUGAS / BARANG KELUAR</div>
+          <div class="text-xs font-medium text-[#5E716A] tracking-wide uppercase">HOME / PETUGAS / BARANG KELUAR</div>
           <h1 class="text-lg font-bold tracking-tight mt-0.5">Data Barang Keluar [CRUD &amp; Batal]</h1>
-          <p class="text-xs text-[#616D70] mt-0.5">Pengeluaran inventaris ke cabang atau divisi internal.</p>
+          <p class="text-xs text-[#5E716A] mt-0.5">Pengeluaran inventaris ke cabang atau divisi internal.</p>
         </div>
         <button id="btnAddOutbound" type="button" class="px-3.5 py-2 rounded text-xs font-semibold es-btn-primary shrink-0">
           + Input Barang Keluar
@@ -71,15 +71,15 @@
       <!-- Filter Bar -->
       <div class="es-card p-3.5 mb-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5 items-end text-xs">
         <label class="space-y-1 lg:col-span-3">
-          <span class="font-semibold text-[#616D70]">Tanggal Awal</span>
+          <span class="font-semibold text-[#5E716A]">Tanggal Awal</span>
           <input id="filterDateFrom" type="date" class="es-input" />
         </label>
         <label class="space-y-1 lg:col-span-3">
-          <span class="font-semibold text-[#616D70]">Tanggal Akhir</span>
+          <span class="font-semibold text-[#5E716A]">Tanggal Akhir</span>
           <input id="filterDateTo" type="date" class="es-input" />
         </label>
         <label class="space-y-1 lg:col-span-3">
-          <span class="font-semibold text-[#616D70]">Status</span>
+          <span class="font-semibold text-[#5E716A]">Status</span>
           <select id="filterStatus" class="es-input">
             <option value="ALL">Semua Status</option>
             <option value="ACTIVE">Aktif</option>
@@ -97,7 +97,7 @@
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse min-w-[920px]">
             <thead>
-              <tr class="text-xs uppercase text-[#616D70] bg-[#FAF9F7] border-b border-[#DDDCD5]">
+              <tr class="text-xs uppercase text-[#5E716A] bg-[#F6F8F6] border-b border-[#DCE3DE]">
                 <th class="px-3 py-2.5">No</th>
                 <th class="px-3 py-2.5">No. Transaksi</th>
                 <th class="px-3 py-2.5">Tanggal</th>
@@ -111,13 +111,13 @@
             </thead>
             <tbody id="outboundTableBody">
               <tr>
-                <td colspan="9" class="px-4 py-8 text-center text-xs text-[#616D70]">Memuat riwayat barang keluar...</td>
+                <td colspan="9" class="px-4 py-8 text-center text-xs text-[#5E716A]">Memuat riwayat barang keluar...</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <div class="px-3.5 py-2.5 border-t border-[#DDDCD5] bg-[#FAF9F7] flex flex-wrap items-center justify-between gap-2 text-xs text-[#616D70]">
+        <div class="px-3.5 py-2.5 border-t border-[#DCE3DE] bg-[#F6F8F6] flex flex-wrap items-center justify-between gap-2 text-xs text-[#5E716A]">
           <span id="paginationInfo">Menampilkan 0 transaksi</span>
           <div id="paginationControls" class="flex items-center gap-1"></div>
         </div>
@@ -128,7 +128,7 @@
   <!-- MODAL FORM TRANSAKSI BARANG KELUAR -->
   <div id="outboundModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
     <div class="es-card w-full max-w-xl max-h-[90vh] flex flex-col overflow-hidden shadow-xl">
-      <div class="px-5 py-3 border-b border-[#DDDCD5] bg-[#B45F2A] text-white flex items-center justify-between">
+      <div class="px-5 py-3 border-b border-[#DCE3DE] bg-[#C59B43] text-white flex items-center justify-between">
         <h2 id="outboundModalTitle" class="font-bold text-sm tracking-wide uppercase">FORM TRANSAKSI BARANG KELUAR</h2>
         <button id="outboundModalClose" type="button" class="px-2.5 py-1 text-xs rounded border border-white/30 text-white hover:bg-white/10">Tutup</button>
       </div>
@@ -139,44 +139,44 @@
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <label class="block space-y-1">
-              <span class="font-semibold text-[#1B2426]">Nomor Transaksi</span>
-              <input id="fRefCode" type="text" readonly value="Otomatis oleh sistem" class="es-input bg-[#FAF9F7] font-mono text-[#616D70] cursor-not-allowed" />
+              <span class="font-semibold text-[#13201C]">Nomor Transaksi</span>
+              <input id="fRefCode" type="text" readonly value="Otomatis oleh sistem" class="es-input bg-[#F6F8F6] font-mono text-[#5E716A] cursor-not-allowed" />
             </label>
             <label class="block space-y-1">
-              <span class="font-semibold text-[#1B2426]">Tanggal Keluar *</span>
+              <span class="font-semibold text-[#13201C]">Tanggal Keluar *</span>
               <input id="fDate" type="date" required class="es-input" />
             </label>
           </div>
 
           <label class="block space-y-1">
-            <span class="font-semibold text-[#1B2426]">Tujuan Pengiriman / Penerima *</span>
+            <span class="font-semibold text-[#13201C]">Tujuan Pengiriman / Penerima *</span>
             <input id="fDestination" type="text" required maxlength="255" placeholder="Contoh: Cabang Bandung / Divisi IT Pusat" class="es-input" />
           </label>
 
           <label class="block space-y-1">
-            <span class="font-semibold text-[#1B2426]">Pilih Barang Elektronik *</span>
+            <span class="font-semibold text-[#13201C]">Pilih Barang Elektronik *</span>
             <select id="fItem" required class="es-input"></select>
           </label>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <label class="block space-y-1">
-              <span class="font-semibold text-[#1B2426]">Jumlah Keluar *</span>
+              <span class="font-semibold text-[#13201C]">Jumlah Keluar *</span>
               <input id="fQty" type="number" required min="1" step="1" placeholder="5" class="es-input es-tabular" />
-              <span id="fStockHint" class="block text-[11px] text-[#616D70]">Stok tersedia: -</span>
+              <span id="fStockHint" class="block text-[11px] text-[#5E716A]">Stok tersedia: -</span>
             </label>
             <label class="block space-y-1">
-              <span class="font-semibold text-[#1B2426]">Petugas Pencatat</span>
-              <input id="fActor" type="text" readonly class="es-input bg-[#FAF9F7] text-[#616D70] cursor-not-allowed" />
+              <span class="font-semibold text-[#13201C]">Petugas Pencatat</span>
+              <input id="fActor" type="text" readonly class="es-input bg-[#F6F8F6] text-[#5E716A] cursor-not-allowed" />
             </label>
           </div>
 
           <label class="block space-y-1">
-            <span class="font-semibold text-[#1B2426]">Nomor Dokumen / Keterangan</span>
+            <span class="font-semibold text-[#13201C]">Nomor Dokumen / Keterangan</span>
             <input id="fDocument" type="text" maxlength="255" placeholder="Contoh: SPB-2026-019 / Permintaan proyek instalasi" class="es-input" />
           </label>
         </div>
 
-        <div class="px-5 py-3 border-t border-[#DDDCD5] bg-[#FAF9F7] flex items-center justify-end gap-2">
+        <div class="px-5 py-3 border-t border-[#DCE3DE] bg-[#F6F8F6] flex items-center justify-end gap-2">
           <button id="outboundModalCancel" type="button" class="px-3.5 py-2 rounded text-xs font-medium es-btn-outline">Tutup / Batalkan</button>
           <button id="btnSaveOutbound" type="submit" class="px-4 py-2 rounded text-xs font-semibold es-btn-ochre">Simpan Transaksi Keluar</button>
         </div>
@@ -187,7 +187,7 @@
   <!-- MODAL DETAIL TRANSAKSI -->
   <div id="detailModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
     <div class="es-card w-full max-w-xl max-h-[90vh] flex flex-col overflow-hidden shadow-xl">
-      <div class="px-5 py-3 border-b border-[#DDDCD5] flex items-center justify-between">
+      <div class="px-5 py-3 border-b border-[#DCE3DE] flex items-center justify-between">
         <h2 class="font-bold text-sm">Detail Transaksi Barang Keluar</h2>
         <button id="detailModalClose" type="button" class="px-2.5 py-1 text-xs rounded es-btn-outline">Tutup</button>
       </div>
@@ -198,17 +198,17 @@
   <!-- MODAL KONFIRMASI BATALKAN TRANSAKSI -->
   <div id="cancelModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
     <div class="es-card w-full max-w-md overflow-hidden shadow-xl">
-      <div class="px-5 py-3 border-b border-[#DDDCD5] flex items-center justify-between">
+      <div class="px-5 py-3 border-b border-[#DCE3DE] flex items-center justify-between">
         <h2 class="font-bold text-sm">Konfirmasi Pembatalan Transaksi</h2>
         <button id="cancelModalClose" type="button" class="px-2 py-1 text-xs rounded es-btn-outline">Tutup</button>
       </div>
-      <div class="p-5 text-xs text-[#364245] space-y-2.5">
+      <div class="p-5 text-xs text-[#2F403A] space-y-2.5">
         <p>Apakah Anda yakin ingin membatalkan transaksi <strong id="cancelRefLabel" class="font-mono">-</strong>?</p>
         <div class="px-3 py-2 rounded es-badge-amber text-[11px] leading-relaxed" id="cancelImpactLabel">-</div>
       </div>
-      <div class="px-5 py-3 border-t border-[#DDDCD5] bg-[#FAF9F7] flex justify-end gap-2">
+      <div class="px-5 py-3 border-t border-[#DCE3DE] bg-[#F6F8F6] flex justify-end gap-2">
         <button id="cancelDismiss" type="button" class="px-3 py-1.5 rounded text-xs font-medium es-btn-outline">Kembali</button>
-        <button id="cancelConfirm" type="button" class="px-3.5 py-1.5 rounded text-xs font-semibold bg-[#9E2A2B] text-white disabled:opacity-50">Ya, Batalkan Transaksi</button>
+        <button id="cancelConfirm" type="button" class="px-3.5 py-1.5 rounded text-xs font-semibold bg-[#A32A29] text-white disabled:opacity-50">Ya, Batalkan Transaksi</button>
       </div>
     </div>
   </div>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profil Admin — ElectroStock WMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../assets/css/app.css" />
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- TOP HEADER -->
+  <header class="es-topbar px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-3 min-w-0">
+      <button id="menuToggle" type="button" class="md:hidden px-2.5 py-1 rounded border border-white/25 text-xs font-medium">Menu</button>
+      <div class="es-brand-mark w-8 h-8 rounded flex items-center justify-center font-bold text-xs tracking-wider shrink-0">ES</div>
+      <div class="min-w-0">
+        <div class="font-semibold text-sm leading-tight truncate">ElectroStock WMS — Manajemen Persediaan Gudang Elektronik</div>
+        <div class="text-xs text-[#C7D7CE] leading-tight truncate">PT. ElectroStock Indonesia Jaya · Hak Akses Admin</div>
+      </div>
+    </div>
+    <div class="flex items-center gap-2 text-xs">
+      <span id="servedByBadge" class="px-2.5 py-1 rounded bg-white/10 border border-white/15 font-mono text-[11px]">Node: -</span>
+      <span id="cidBadge" class="hidden sm:inline-block px-2.5 py-1 rounded bg-white/10 border border-white/15 font-mono text-[11px]">CID: -</span>
+    </div>
+  </header>
+
+  <div class="flex flex-1 relative">
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="es-sidebar shrink-0 flex flex-col justify-between hidden md:flex md:static absolute inset-y-0 left-0 z-30">
+      <div class="flex-1 overflow-y-auto py-3">
+        <div class="px-4 pb-3 mb-2 border-b border-[#DCE3DE] flex items-center gap-2.5">
+          <div id="sidebarAvatar" class="w-8 h-8 rounded text-[#F6F8F6] text-xs font-bold flex items-center justify-center shrink-0">BS</div>
+          <div class="min-w-0 flex-1">
+            <div id="sidebarUserName" class="font-semibold text-xs leading-tight truncate">Admin</div>
+            <div id="sidebarUserRole" class="text-[11px] font-medium text-[#5E716A] mt-0.5">Admin Gudang</div>
+          </div>
+        </div>
+        <nav id="sidebarNav" class="space-y-4 py-1"></nav>
+      </div>
+
+      <div class="border-t border-[#DCE3DE] p-3 space-y-2.5 bg-[#F6F8F6]">
+        <div class="px-1 flex items-center justify-between text-xs">
+          <span class="flex items-center gap-2 font-medium">
+            <span class="inline-block w-1.5 h-1.5 rounded-full bg-[#1B6B56]"></span>
+            <span>Sistem Online</span>
+          </span>
+          <span class="text-[11px] text-[#5E716A] es-tabular">:8080</span>
+        </div>
+        <button id="btnLogout" type="button" class="w-full px-3 py-2 rounded text-xs font-semibold es-btn-outline flex items-center justify-center gap-2"></button>
+      </div>
+    </aside>
+
+    <div id="sidebarBackdrop" class="hidden fixed inset-0 bg-black/40 z-20 md:hidden"></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 min-w-0 p-4 sm:p-6">
+      <!-- Page header -->
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 mb-5 border-b border-[#DCE3DE]">
+        <div class="min-w-0">
+          <div class="text-xs font-medium text-[#5E716A] tracking-wide uppercase">HOME / ADMIN / PROFIL ADMIN</div>
+          <h1 class="text-lg font-bold tracking-tight mt-0.5">Profil Administrator</h1>
+          <p class="text-xs text-[#5E716A] mt-0.5">Kelola identitas akun dan keamanan kata sandi Anda.</p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="btnRefresh" type="button" class="px-3.5 py-1.5 rounded text-xs font-medium es-btn-outline">Muat Ulang</button>
+        </div>
+      </div>
+
+      <!-- Error Banner -->
+      <div id="profileError" class="hidden mb-4 px-4 py-3 rounded text-xs es-badge-red font-medium"></div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <!-- Profile Summary Card -->
+        <div class="es-card p-5 es-accent-primary space-y-4">
+          <div class="flex items-center gap-3.5">
+            <div id="profileAvatar" class="es-brand-mark w-14 h-14 rounded-xl text-lg font-extrabold flex items-center justify-center shrink-0">BS</div>
+            <div class="min-w-0">
+              <div id="profileNameDisplay" class="font-bold text-base text-[#13201C] truncate">Memuat...</div>
+              <div id="profileEmailDisplay" class="text-xs text-[#5E716A] truncate">-</div>
+              <div class="mt-1.5 flex flex-wrap items-center gap-1.5">
+                <span id="profileRoleBadge" class="px-2 py-0.5 rounded text-[11px] font-semibold es-badge-teal">ADMIN</span>
+                <span id="profileStatusBadge" class="px-2 py-0.5 rounded text-[11px] font-semibold es-badge-green">AKTIF</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="border-t border-[#DCE3DE] pt-3.5 space-y-2.5 text-xs">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[#5E716A]">NIP Pegawai</span>
+              <span id="profileNipDisplay" class="font-mono font-semibold text-[#13201C]">-</span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[#5E716A]">Login Terakhir</span>
+              <span id="profileLastLogin" class="font-medium text-[#13201C] es-tabular text-right">-</span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[#5E716A]">Sesi Aktif</span>
+              <span id="profileSessions" class="font-semibold text-[#145344] es-tabular">-</span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[#5E716A]">Akun Dibuat</span>
+              <span id="profileCreatedAt" class="text-[#2F403A] es-tabular text-right">-</span>
+            </div>
+          </div>
+
+          <div class="rounded border border-[#DCE3DE] bg-[#F6F8F6] px-3 py-2.5 text-[11px] text-[#5E716A] leading-relaxed">
+            Perubahan password akan otomatis mencabut sesi login Anda di perangkat lain, sementara sesi pada browser ini tetap aktif.
+          </div>
+        </div>
+
+        <!-- Edit Forms Column -->
+        <div class="lg:col-span-2 space-y-4">
+          <!-- Update Profile Form -->
+          <section class="es-card overflow-hidden">
+            <div class="px-5 py-3 border-b border-[#DCE3DE] bg-[#F6F8F6] flex items-center justify-between">
+              <h2 class="font-bold text-sm">Informasi Akun</h2>
+              <span class="text-[11px] text-[#5E716A]">auth-service · /api/v1/profile</span>
+            </div>
+            <form id="profileForm" novalidate class="p-5 space-y-3.5 text-xs">
+              <div id="profileFormError" class="hidden px-3 py-2 rounded text-xs es-badge-red font-medium"></div>
+              <div id="profileFormSuccess" class="hidden px-3 py-2 rounded text-xs es-badge-green font-medium"></div>
+
+              <label class="block space-y-1">
+                <span class="font-semibold text-[#13201C]">Nama Lengkap *</span>
+                <input id="pName" type="text" required maxlength="255" class="es-input" placeholder="Nama lengkap admin" />
+              </label>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <label class="block space-y-1">
+                  <span class="font-semibold text-[#13201C]">Email Login *</span>
+                  <input id="pEmail" type="email" required maxlength="255" class="es-input" placeholder="admin@electrostock.id" />
+                </label>
+                <label class="block space-y-1">
+                  <span class="font-semibold text-[#13201C]">NIP (Opsional)</span>
+                  <input id="pNip" type="text" maxlength="30" class="es-input font-mono uppercase" placeholder="ADM-2024-001" />
+                </label>
+              </div>
+
+              <label class="block space-y-1">
+                <span class="font-semibold text-[#13201C]">Role / Hak Akses</span>
+                <input id="pRole" type="text" readonly class="es-input bg-[#F6F8F6] text-[#5E716A] font-semibold cursor-not-allowed" value="ADMIN" />
+              </label>
+
+              <div class="pt-1 flex justify-end">
+                <button id="btnSaveProfile" type="submit" class="px-4 py-2 rounded text-xs font-semibold es-btn-primary">
+                  Simpan Perubahan Profil
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <!-- Change Password Form -->
+          <section class="es-card overflow-hidden">
+            <div class="px-5 py-3 border-b border-[#DCE3DE] bg-[#F6F8F6]">
+              <h2 class="font-bold text-sm">Ubah Password</h2>
+            </div>
+            <form id="passwordForm" novalidate class="p-5 space-y-3.5 text-xs">
+              <div id="passwordFormError" class="hidden px-3 py-2 rounded text-xs es-badge-red font-medium"></div>
+              <div id="passwordFormSuccess" class="hidden px-3 py-2 rounded text-xs es-badge-green font-medium"></div>
+
+              <label class="block space-y-1">
+                <span class="font-semibold text-[#13201C]">Password Saat Ini *</span>
+                <input id="currentPassword" type="password" required autocomplete="current-password" class="es-input" placeholder="Masukkan password saat ini" />
+              </label>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <label class="block space-y-1">
+                  <span class="font-semibold text-[#13201C]">Password Baru *</span>
+                  <input id="newPassword" type="password" required minlength="8" autocomplete="new-password" class="es-input" placeholder="Minimal 8 karakter" />
+                </label>
+                <label class="block space-y-1">
+                  <span class="font-semibold text-[#13201C]">Konfirmasi Password Baru *</span>
+                  <input id="newPasswordConfirm" type="password" required minlength="8" autocomplete="new-password" class="es-input" placeholder="Ulangi password baru" />
+                </label>
+              </div>
+
+              <div class="pt-1 flex justify-end">
+                <button id="btnSavePassword" type="submit" class="px-4 py-2 rounded text-xs font-semibold es-btn-ochre">
+                  Perbarui Password
+                </button>
+              </div>
+            </form>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Toast -->
+  <div id="esToast" class="hidden fixed bottom-4 right-4 z-50 px-4 py-2.5 rounded shadow-lg text-xs font-semibold es-toast"></div>
+
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/layout.js"></script>
+  <script src="../assets/js/admin/profile.js"></script>
+</body>
+</html>

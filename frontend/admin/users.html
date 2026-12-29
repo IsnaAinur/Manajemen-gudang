@@ -15,7 +15,7 @@
       <div class="es-brand-mark w-8 h-8 rounded flex items-center justify-center font-bold text-xs tracking-wider shrink-0">ES</div>
       <div class="min-w-0">
         <div class="font-semibold text-sm leading-tight truncate">ElectroStock WMS — Manajemen Persediaan Gudang Elektronik</div>
-        <div class="text-xs text-[#C7D4D6] leading-tight truncate">PT. ElectroStock Indonesia Jaya · Hak Akses Admin</div>
+        <div class="text-xs text-[#C7D7CE] leading-tight truncate">PT. ElectroStock Indonesia Jaya · Hak Akses Admin</div>
       </div>
     </div>
     <div class="flex items-center gap-2 text-xs">
@@ -28,23 +28,23 @@
     <!-- SIDEBAR -->
     <aside id="sidebar" class="es-sidebar shrink-0 flex flex-col justify-between hidden md:flex md:static absolute inset-y-0 left-0 z-30">
       <div class="flex-1 overflow-y-auto py-3">
-        <div class="px-4 pb-3 mb-2 border-b border-[#DDDCD5] flex items-center gap-2.5">
-          <div id="sidebarAvatar" class="w-8 h-8 rounded text-[#F4F4F1] text-xs font-bold flex items-center justify-center shrink-0">BS</div>
+        <div class="px-4 pb-3 mb-2 border-b border-[#DCE3DE] flex items-center gap-2.5">
+          <div id="sidebarAvatar" class="w-8 h-8 rounded text-[#F6F8F6] text-xs font-bold flex items-center justify-center shrink-0">BS</div>
           <div class="min-w-0 flex-1">
             <div id="sidebarUserName" class="font-semibold text-xs leading-tight truncate">Admin</div>
-            <div id="sidebarUserRole" class="text-[11px] font-medium text-[#616D70] mt-0.5">Admin Gudang</div>
+            <div id="sidebarUserRole" class="text-[11px] font-medium text-[#5E716A] mt-0.5">Admin Gudang</div>
           </div>
         </div>
         <nav id="sidebarNav" class="space-y-4 py-1"></nav>
       </div>
 
-      <div class="border-t border-[#DDDCD5] p-3 space-y-2.5 bg-[#FAF9F7]">
+      <div class="border-t border-[#DCE3DE] p-3 space-y-2.5 bg-[#F6F8F6]">
         <div class="px-1 flex items-center justify-between text-xs">
           <span class="flex items-center gap-2 font-medium">
-            <span class="inline-block w-1.5 h-1.5 rounded-full bg-[#2F6F4E]"></span>
+            <span class="inline-block w-1.5 h-1.5 rounded-full bg-[#1B6B56]"></span>
             <span>Sistem Online</span>
           </span>
-          <span class="text-[11px] text-[#616D70] es-tabular">:8080</span>
+          <span class="text-[11px] text-[#5E716A] es-tabular">:8080</span>
         </div>
         <button id="btnLogout" type="button" class="w-full px-3 py-2 rounded text-xs font-semibold es-btn-outline flex items-center justify-center gap-2"></button>
       </div>
@@ -55,11 +55,11 @@
     <!-- MAIN CONTENT -->
     <main class="flex-1 min-w-0 p-4 sm:p-6">
       <!-- Page header -->
-      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 mb-5 border-b border-[#DDDCD5]">
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 mb-5 border-b border-[#DCE3DE]">
         <div class="min-w-0">
-          <div class="text-xs font-medium text-[#616D70] tracking-wide uppercase">HOME / ADMIN / DATA PENGGUNA</div>
+          <div class="text-xs font-medium text-[#5E716A] tracking-wide uppercase">HOME / ADMIN / DATA PENGGUNA</div>
           <h1 class="text-lg font-bold tracking-tight mt-0.5">Manajemen Akun Pengguna [Admin - CRUD]</h1>
-          <p class="text-xs text-[#616D70] mt-0.5">Pengaturan hak akses, kredensial login, dan aktivitas petugas gudang.</p>
+          <p class="text-xs text-[#5E716A] mt-0.5">Pengaturan hak akses, kredensial login, dan aktivitas petugas gudang.</p>
         </div>
         <div class="flex items-center gap-2 shrink-0">
           <span id="alertBtnLabel" class="px-3 py-1.5 rounded text-xs font-semibold es-badge-amber">Alert Stok: -</span>
@@ -76,7 +76,7 @@
       <div class="es-card p-3.5 mb-4 flex flex-wrap items-center justify-between gap-2.5">
         <div class="flex flex-wrap items-center gap-2 flex-1 min-w-0">
           <input id="searchInput" type="text" placeholder="Cari nama lengkap, email, atau NIP..." class="es-input sm:w-80" />
-          <span id="userCountLabel" class="text-xs font-medium text-[#616D70] es-tabular px-1">Memuat akun...</span>
+          <span id="userCountLabel" class="text-xs font-medium text-[#5E716A] es-tabular px-1">Memuat akun...</span>
         </div>
         <button id="btnRefresh" type="button" class="px-3 py-1.5 rounded text-xs font-medium es-btn-outline">
           Muat Ulang
@@ -88,7 +88,7 @@
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse min-w-[760px]">
             <thead>
-              <tr class="text-xs uppercase text-[#616D70] bg-[#FAF9F7] border-b border-[#DDDCD5]">
+              <tr class="text-xs uppercase text-[#5E716A] bg-[#F6F8F6] border-b border-[#DCE3DE]">
                 <th class="px-3 py-2.5">No</th>
                 <th class="px-3 py-2.5">Nama Lengkap</th>
                 <th class="px-3 py-2.5">Email / Username</th>
@@ -100,7 +100,7 @@
             </thead>
             <tbody id="usersTableBody">
               <tr>
-                <td colspan="7" class="px-4 py-8 text-center text-xs text-[#616D70]">Memuat daftar akun pengguna dari auth-service...</td>
+                <td colspan="7" class="px-4 py-8 text-center text-xs text-[#5E716A]">Memuat daftar akun pengguna dari auth-service...</td>
               </tr>
             </tbody>
           </table>
@@ -112,7 +112,7 @@
   <!-- MODAL TAMBAH AKUN PETUGAS -->
   <div id="addUserModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
     <div class="es-card w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden shadow-xl">
-      <div class="px-5 py-3 border-b border-[#DDDCD5] flex items-center justify-between">
+      <div class="px-5 py-3 border-b border-[#DCE3DE] flex items-center justify-between">
         <h2 class="font-bold text-sm">Tambah Akun Petugas Baru</h2>
         <button id="addModalClose" type="button" class="px-2.5 py-1 text-xs rounded es-btn-outline">Tutup</button>
       </div>
@@ -120,36 +120,36 @@
         <div class="p-5 overflow-y-auto space-y-3 text-xs">
           <div id="addFormError" class="hidden px-3 py-2 rounded text-xs es-badge-red font-medium"></div>
           <label class="block space-y-1">
-            <span class="font-semibold text-[#1B2426]">Nama Lengkap *</span>
+            <span class="font-semibold text-[#13201C]">Nama Lengkap *</span>
             <input id="aName" type="text" required maxlength="255" placeholder="Contoh: Hendra Wijaya" class="es-input" />
           </label>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <label class="block space-y-1">
-              <span class="font-semibold text-[#1B2426]">Email Login *</span>
+              <span class="font-semibold text-[#13201C]">Email Login *</span>
               <input id="aEmail" type="email" required maxlength="255" placeholder="petugas@electrostock.id" class="es-input" />
             </label>
             <label class="block space-y-1">
-              <span class="font-semibold text-[#1B2426]">NIP (Opsional)</span>
+              <span class="font-semibold text-[#13201C]">NIP (Opsional)</span>
               <input id="aNip" type="text" maxlength="30" placeholder="GW-2026-001" class="es-input font-mono uppercase" />
             </label>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <label class="block space-y-1">
-              <span class="font-semibold text-[#1B2426]">Password Awal *</span>
+              <span class="font-semibold text-[#13201C]">Password Awal *</span>
               <input id="aPassword" type="password" required minlength="8" autocomplete="new-password" placeholder="Minimal 8 karakter" class="es-input" />
             </label>
             <label class="block space-y-1">
-              <span class="font-semibold text-[#1B2426]">Konfirmasi Password Awal *</span>
+              <span class="font-semibold text-[#13201C]">Konfirmasi Password Awal *</span>
               <input id="aPasswordConfirm" type="password" required minlength="8" autocomplete="new-password" placeholder="Ulangi password" class="es-input" />
             </label>
           </div>
           <label class="block space-y-1">
-            <span class="font-semibold text-[#1B2426]">Role / Hak Akses</span>
-            <input type="text" value="PETUGAS" readonly class="es-input bg-[#FAF9F7] text-[#616D70] font-semibold cursor-not-allowed" />
-            <span class="block text-[11px] text-[#616D70]">Formulir ini khusus untuk membuat akun Petugas Gudang.</span>
+            <span class="font-semibold text-[#13201C]">Role / Hak Akses</span>
+            <input type="text" value="PETUGAS" readonly class="es-input bg-[#F6F8F6] text-[#5E716A] font-semibold cursor-not-allowed" />
+            <span class="block text-[11px] text-[#5E716A]">Formulir ini khusus untuk membuat akun Petugas Gudang.</span>
           </label>
         </div>
-        <div class="px-5 py-3 border-t border-[#DDDCD5] bg-[#FAF9F7] flex items-center justify-end gap-2">
+        <div class="px-5 py-3 border-t border-[#DCE3DE] bg-[#F6F8F6] flex items-center justify-end gap-2">
           <button id="addModalCancel" type="button" class="px-3 py-1.5 rounded text-xs font-medium es-btn-outline">Batal</button>
           <button id="btnSaveAdd" type="submit" class="px-4 py-1.5 rounded text-xs font-semibold es-btn-primary">Simpan Akun Petugas</button>
         </div>
@@ -160,7 +160,7 @@
   <!-- MODAL EDIT PENGGUNA -->
   <div id="editUserModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
     <div class="es-card w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden shadow-xl">
-      <div class="px-5 py-3 border-b border-[#DDDCD5] flex items-center justify-between">
+      <div class="px-5 py-3 border-b border-[#DCE3DE] flex items-center justify-between">
         <h2 id="editModalTitle" class="font-bold text-sm">Edit Akun Pengguna</h2>
         <button id="editModalClose" type="button" class="px-2.5 py-1 text-xs rounded es-btn-outline">Tutup</button>
       </div>
@@ -169,21 +169,21 @@
           <div id="editFormError" class="hidden px-3 py-2 rounded text-xs es-badge-red font-medium"></div>
           <input type="hidden" id="eId" />
           <label class="block space-y-1">
-            <span class="font-semibold text-[#1B2426]">Nama Lengkap *</span>
+            <span class="font-semibold text-[#13201C]">Nama Lengkap *</span>
             <input id="eName" type="text" required maxlength="255" class="es-input" />
           </label>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <label class="block space-y-1">
-              <span class="font-semibold text-[#1B2426]">Email Login *</span>
+              <span class="font-semibold text-[#13201C]">Email Login *</span>
               <input id="eEmail" type="email" required maxlength="255" class="es-input" />
             </label>
             <label class="block space-y-1">
-              <span class="font-semibold text-[#1B2426]">NIP (Opsional)</span>
+              <span class="font-semibold text-[#13201C]">NIP (Opsional)</span>
               <input id="eNip" type="text" maxlength="30" class="es-input font-mono uppercase" />
             </label>
           </div>
           <label class="block space-y-1">
-            <span class="font-semibold text-[#1B2426]">Role / Hak Akses</span>
+            <span class="font-semibold text-[#13201C]">Role / Hak Akses</span>
             <select id="eRole" class="es-input">
               <option value="PETUGAS">PETUGAS</option>
               <option value="ADMIN">ADMIN</option>
@@ -193,7 +193,7 @@
             Password tidak ditampilkan demi keamanan. Gunakan tombol <strong>Ganti Sandi</strong> pada tabel jika ingin mereset password akun ini.
           </div>
         </div>
-        <div class="px-5 py-3 border-t border-[#DDDCD5] bg-[#FAF9F7] flex items-center justify-end gap-2">
+        <div class="px-5 py-3 border-t border-[#DCE3DE] bg-[#F6F8F6] flex items-center justify-end gap-2">
           <button id="editModalCancel" type="button" class="px-3 py-1.5 rounded text-xs font-medium es-btn-outline">Batal</button>
           <button id="btnSaveEdit" type="submit" class="px-4 py-1.5 rounded text-xs font-semibold es-btn-primary">Simpan Perubahan</button>
         </div>
@@ -204,7 +204,7 @@
   <!-- MODAL RESET / GANTI PASSWORD -->
   <div id="passwordModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
     <div class="es-card w-full max-w-md overflow-hidden shadow-xl">
-      <div class="px-5 py-3 border-b border-[#DDDCD5] flex items-center justify-between">
+      <div class="px-5 py-3 border-b border-[#DCE3DE] flex items-center justify-between">
         <h2 id="passwordModalTitle" class="font-bold text-sm">Ganti Password Pengguna</h2>
         <button id="passwordModalClose" type="button" class="px-2.5 py-1 text-xs rounded es-btn-outline">Tutup</button>
       </div>
@@ -212,17 +212,17 @@
         <div class="p-5 space-y-3 text-xs">
           <div id="passwordFormError" class="hidden px-3 py-2 rounded text-xs es-badge-red font-medium"></div>
           <input type="hidden" id="pId" />
-          <p class="text-[#616D70]">Atur password baru untuk akun <strong id="passwordUserLabel" class="text-[#1B2426]">-</strong>. Sesi aktif akun lain akan dicabut.</p>
+          <p class="text-[#5E716A]">Atur password baru untuk akun <strong id="passwordUserLabel" class="text-[#13201C]">-</strong>. Sesi aktif akun lain akan dicabut.</p>
           <label class="block space-y-1">
-            <span class="font-semibold text-[#1B2426]">Password Baru *</span>
+            <span class="font-semibold text-[#13201C]">Password Baru *</span>
             <input id="pPassword" type="password" required minlength="8" autocomplete="new-password" placeholder="Minimal 8 karakter" class="es-input" />
           </label>
           <label class="block space-y-1">
-            <span class="font-semibold text-[#1B2426]">Konfirmasi Password Baru *</span>
+            <span class="font-semibold text-[#13201C]">Konfirmasi Password Baru *</span>
             <input id="pPasswordConfirm" type="password" required minlength="8" autocomplete="new-password" placeholder="Ulangi password baru" class="es-input" />
           </label>
         </div>
-        <div class="px-5 py-3 border-t border-[#DDDCD5] bg-[#FAF9F7] flex justify-end gap-2">
+        <div class="px-5 py-3 border-t border-[#DCE3DE] bg-[#F6F8F6] flex justify-end gap-2">
           <button id="passwordModalCancel" type="button" class="px-3 py-1.5 rounded text-xs font-medium es-btn-outline">Batal</button>
           <button id="btnSavePassword" type="submit" class="px-4 py-1.5 rounded text-xs font-semibold es-btn-primary">Perbarui Password</button>
         </div>
@@ -233,15 +233,15 @@
   <!-- MODAL KONFIRMASI UBAH STATUS -->
   <div id="statusModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
     <div class="es-card w-full max-w-md overflow-hidden shadow-xl">
-      <div class="px-5 py-3 border-b border-[#DDDCD5] flex items-center justify-between">
+      <div class="px-5 py-3 border-b border-[#DCE3DE] flex items-center justify-between">
         <h2 id="statusModalTitle" class="font-bold text-sm">Konfirmasi Ubah Status Akun</h2>
         <button id="statusModalClose" type="button" class="px-2 py-1 text-xs rounded es-btn-outline">Tutup</button>
       </div>
-      <div class="p-5 text-xs text-[#364245] space-y-2.5">
+      <div class="p-5 text-xs text-[#2F403A] space-y-2.5">
         <p id="statusModalText">-</p>
         <div id="statusModalNote" class="px-3 py-2 rounded text-[11px] leading-relaxed"></div>
       </div>
-      <div class="px-5 py-3 border-t border-[#DDDCD5] bg-[#FAF9F7] flex justify-end gap-2">
+      <div class="px-5 py-3 border-t border-[#DCE3DE] bg-[#F6F8F6] flex justify-end gap-2">
         <button id="statusCancel" type="button" class="px-3 py-1.5 rounded text-xs font-medium es-btn-outline">Batal</button>
         <button id="statusConfirm" type="button" class="px-3.5 py-1.5 rounded text-xs font-semibold text-white">Konfirmasi</button>
       </div>

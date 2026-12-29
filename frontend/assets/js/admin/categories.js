@@ -54,7 +54,7 @@
     showError('');
     const grid = document.getElementById('categoriesGrid');
     const countLabel = document.getElementById('categoryCountLabel');
-    grid.innerHTML = '<div class="es-card p-6 col-span-full text-center text-xs text-[#616D70]">Memuat kategori barang dari cluster transaction-service...</div>';
+    grid.innerHTML = '<div class="es-card p-6 col-span-full text-center text-xs text-[#5E716A]">Memuat kategori barang dari cluster transaction-service...</div>';
 
     try {
       const res = await window.ESApi.request('/categories');
@@ -70,7 +70,7 @@
       }
       countLabel.textContent = 'Gagal memuat kategori';
       showError(`Gagal memuat kategori barang: ${err.message} (Pastikan Gateway :8080, Auth :8000, & TX Node :8001–8003 aktif.)`);
-      grid.innerHTML = '<div class="es-card p-6 col-span-full text-center text-xs text-[#9E2A2B]">Tidak dapat terhubung ke layanan transaksi.</div>';
+      grid.innerHTML = '<div class="es-card p-6 col-span-full text-center text-xs text-[#A32A29]">Tidak dapat terhubung ke layanan transaksi.</div>';
     }
   }
 
@@ -80,8 +80,8 @@
     if (!list.length) {
       grid.innerHTML = `
         <div class="es-card p-10 col-span-full text-center">
-          <div class="text-sm font-semibold text-[#1B2426]">Belum ada kategori barang</div>
-          <p class="text-xs text-[#616D70] mt-1">Klik tombol <strong>+ Tambah Kategori</strong> untuk mulai mengelompokkan barang elektronik.</p>
+          <div class="text-sm font-semibold text-[#13201C]">Belum ada kategori barang</div>
+          <p class="text-xs text-[#5E716A] mt-1">Klik tombol <strong>+ Tambah Kategori</strong> untuk mulai mengelompokkan barang elektronik.</p>
         </div>
       `;
       return;
@@ -92,25 +92,25 @@
       const countBadgeCls = itemCount > 0 ? 'es-badge-teal' : 'es-badge-slate';
       const desc = cat.description
         ? esc(cat.description)
-        : '<span class="italic text-[#8A9497]">Belum ada keterangan cakupan.</span>';
+        : '<span class="italic text-[#8A9C94]">Belum ada keterangan cakupan.</span>';
 
       return `
-        <article class="es-card es-accent-primary p-4 flex flex-col justify-between gap-4 transition hover:border-[#B8B6AD]">
+        <article class="es-card es-accent-primary p-4 flex flex-col justify-between gap-4 transition hover:border-[#8A9C94]">
           <div class="space-y-2.5">
             <div class="flex items-start justify-between gap-2">
               <div class="min-w-0">
-                <h2 class="font-bold text-sm text-[#1B2426] leading-snug break-words">${esc(cat.name)}</h2>
+                <h2 class="font-bold text-sm text-[#13201C] leading-snug break-words">${esc(cat.name)}</h2>
                 <div class="mt-1 flex flex-wrap items-center gap-1.5">
-                  <span class="px-1.5 py-0.5 rounded font-mono text-[10px] font-semibold bg-[#ECEBE7] text-[#3F4749]">${esc(cat.code)}</span>
+                  <span class="px-1.5 py-0.5 rounded font-mono text-[10px] font-semibold bg-[#EFF3F0] text-[#3F4749]">${esc(cat.code)}</span>
                   <span class="px-2 py-0.5 rounded text-[11px] font-semibold es-tabular ${countBadgeCls}">${itemCount} SKU</span>
                 </div>
               </div>
             </div>
-            <p class="text-xs text-[#616D70] leading-relaxed">${desc}</p>
+            <p class="text-xs text-[#5E716A] leading-relaxed">${desc}</p>
           </div>
 
-          <div class="pt-3 border-t border-[#DDDCD5] flex items-center justify-between gap-2">
-            <span class="text-[11px] text-[#616D70]">${itemCount > 0 ? 'Sedang digunakan barang' : 'Belum digunakan barang'}</span>
+          <div class="pt-3 border-t border-[#DCE3DE] flex items-center justify-between gap-2">
+            <span class="text-[11px] text-[#5E716A]">${itemCount > 0 ? 'Sedang digunakan barang' : 'Belum digunakan barang'}</span>
             <div class="flex items-center gap-1.5 shrink-0">
               <button type="button" data-edit="${cat.id}" class="px-2.5 py-1 rounded text-xs font-medium es-btn-outline">Edit</button>
               <button type="button" data-del="${cat.id}" class="px-2.5 py-1 rounded text-xs font-medium es-badge-red">Hapus</button>

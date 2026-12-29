@@ -14,7 +14,7 @@
   function renderChart(series) {
     const el = document.getElementById('chartContainer');
     if (!series || series.length === 0) {
-      el.innerHTML = '<div class="py-8 text-center text-xs text-[#616D70]">Belum ada data grafik mingguan.</div>';
+      el.innerHTML = '<div class="py-8 text-center text-xs text-[#5E716A]">Belum ada data grafik mingguan.</div>';
       return;
     }
 
@@ -27,8 +27,8 @@
     for (let i = 0; i <= 3; i++) {
       const val = Math.round((top / 3) * i);
       const y = bottom - (val / top) * chartH;
-      grid += `<line x1="${left}" y1="${y}" x2="${w - 10}" y2="${y}" stroke="#DDDCD5" stroke-dasharray="3,3" />
-               <text x="${left - 6}" y="${y + 4}" text-anchor="end" fill="#616D70" font-size="11">${val}</text>`;
+      grid += `<line x1="${left}" y1="${y}" x2="${w - 10}" y2="${y}" stroke="#DCE3DE" stroke-dasharray="3,3" />
+               <text x="${left - 6}" y="${y + 4}" text-anchor="end" fill="#5E716A" font-size="11">${val}</text>`;
     }
 
     let bars = '';
@@ -37,15 +37,15 @@
       const hIn = (d.inbound / top) * chartH;
       const hOut = (d.outbound / top) * chartH;
       bars += `<rect x="${gx}" y="${bottom - hIn}" width="24" height="${hIn}" rx="2" class="es-bar-in" />
-               <text x="${gx + 12}" y="${bottom - hIn - 5}" text-anchor="middle" fill="#1B2426" font-size="11" font-weight="600">${d.inbound}</text>
+               <text x="${gx + 12}" y="${bottom - hIn - 5}" text-anchor="middle" fill="#13201C" font-size="11" font-weight="600">${d.inbound}</text>
                <rect x="${gx + 30}" y="${bottom - hOut}" width="24" height="${hOut}" rx="2" class="es-bar-out" />
-               <text x="${gx + 42}" y="${bottom - hOut - 5}" text-anchor="middle" fill="#1B2426" font-size="11" font-weight="600">${d.outbound}</text>
-               <text x="${gx + 27}" y="${bottom + 18}" text-anchor="middle" fill="#364245" font-size="12" font-weight="500">${d.label}</text>`;
+               <text x="${gx + 42}" y="${bottom - hOut - 5}" text-anchor="middle" fill="#13201C" font-size="11" font-weight="600">${d.outbound}</text>
+               <text x="${gx + 27}" y="${bottom + 18}" text-anchor="middle" fill="#2F403A" font-size="12" font-weight="500">${d.label}</text>`;
     });
 
     el.innerHTML = `<svg viewBox="0 0 ${w} ${h}" class="w-full max-w-2xl h-auto">
       ${grid}
-      <line x1="${left}" y1="${bottom}" x2="${w - 10}" y2="${bottom}" stroke="#B8B6AD" />
+      <line x1="${left}" y1="${bottom}" x2="${w - 10}" y2="${bottom}" stroke="#8A9C94" />
       ${bars}
     </svg>`;
   }
@@ -53,20 +53,20 @@
   function renderActivities(list) {
     const el = document.getElementById('activityFeed');
     if (!list || list.length === 0) {
-      el.innerHTML = '<div class="py-4 text-center text-xs text-[#616D70]">Belum ada aktivitas gudang.</div>';
+      el.innerHTML = '<div class="py-4 text-center text-xs text-[#5E716A]">Belum ada aktivitas gudang.</div>';
       return;
     }
 
     el.innerHTML = list.slice(0, 4).map(a => {
       const isIn = String(a.event_type).toUpperCase().includes('IN');
       const cls = isIn ? 'es-badge-green' : 'es-badge-amber';
-      return `<div class="py-2.5 border-b border-[#DDDCD5] last:border-b-0">
+      return `<div class="py-2.5 border-b border-[#DCE3DE] last:border-b-0">
         <div class="flex items-center gap-2">
           <span class="px-1.5 py-0.5 rounded text-[11px] font-semibold ${cls}">${a.event_type}</span>
-          <span class="text-xs font-semibold es-tabular text-[#1B2426]">${a.qty_delta}</span>
+          <span class="text-xs font-semibold es-tabular text-[#13201C]">${a.qty_delta}</span>
         </div>
-        <div class="text-xs font-medium text-[#1B2426] mt-1 truncate">${a.item_name}</div>
-        <div class="text-[11px] text-[#616D70]">${a.counterparty} · ${a.occurred_at}</div>
+        <div class="text-xs font-medium text-[#13201C] mt-1 truncate">${a.item_name}</div>
+        <div class="text-[11px] text-[#5E716A]">${a.counterparty} · ${a.occurred_at}</div>
       </div>`;
     }).join('');
   }
@@ -84,11 +84,11 @@
 
     const tbody = document.getElementById('alertTableBody');
     tbody.innerHTML = currentAlerts.map(a => `
-      <tr class="border-t border-[#DDDCD5]">
+      <tr class="border-t border-[#DCE3DE]">
         <td class="py-2 pr-3 font-mono text-xs font-semibold">${a.sku}</td>
         <td class="py-2 pr-3 text-xs font-medium">${a.name}</td>
-        <td class="py-2 pr-3 text-xs font-bold text-[#9E2A2B] es-tabular">${a.current_stock}</td>
-        <td class="py-2 pr-3 text-xs text-[#616D70] es-tabular">${a.min_stock}</td>
+        <td class="py-2 pr-3 text-xs font-bold text-[#A32A29] es-tabular">${a.current_stock}</td>
+        <td class="py-2 pr-3 text-xs text-[#5E716A] es-tabular">${a.min_stock}</td>
         <td class="py-2 text-xs">
           <span class="px-2 py-0.5 rounded font-semibold ${a.severity === 'ORDER ULANG' ? 'es-badge-amber' : 'es-badge-red'}">${a.severity}</span>
         </td>

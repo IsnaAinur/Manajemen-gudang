@@ -71,7 +71,7 @@
     const search = document.getElementById('searchInput').value.trim();
     const qs = search ? `?search=${encodeURIComponent(search)}` : '';
 
-    tbody.innerHTML = '<tr><td colspan="7" class="px-4 py-8 text-center text-xs text-[#616D70]">Memuat daftar akun pengguna dari auth-service...</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="7" class="px-4 py-8 text-center text-xs text-[#5E716A]">Memuat daftar akun pengguna dari auth-service...</td></tr>';
 
     try {
       const res = await window.ESApi.request(`/users${qs}`);
@@ -89,7 +89,7 @@
       }
       countLabel.textContent = 'Gagal memuat pengguna';
       showError(`Gagal memuat daftar pengguna: ${err.message} (Pastikan Gateway :8080 & Auth Service :8000 aktif.)`);
-      tbody.innerHTML = '<tr><td colspan="7" class="px-4 py-8 text-center text-xs text-[#9E2A2B]">Tidak dapat terhubung ke layanan autentikasi.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="7" class="px-4 py-8 text-center text-xs text-[#A32A29]">Tidak dapat terhubung ke layanan autentikasi.</td></tr>';
     }
   }
 
@@ -100,7 +100,7 @@
       const msg = search
         ? `Tidak ada akun pengguna yang cocok dengan kata kunci "${esc(search)}".`
         : 'Belum ada akun pengguna terdaftar.';
-      tbody.innerHTML = `<tr><td colspan="7" class="px-4 py-8 text-center text-xs text-[#616D70]">${msg}</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="7" class="px-4 py-8 text-center text-xs text-[#5E716A]">${msg}</td></tr>`;
       return;
     }
 
@@ -111,7 +111,7 @@
       const statusCls = isActive ? 'es-badge-green' : 'es-badge-red';
       const statusLabel = isActive ? 'AKTIF' : 'NONAKTIF';
       const lastLoginText = formatLastLogin(u.last_login_at);
-      const lastLoginCls = u.last_login_at ? 'text-[#364245] es-tabular' : 'text-[#8A9497] italic';
+      const lastLoginCls = u.last_login_at ? 'text-[#2F403A] es-tabular' : 'text-[#8A9C94] italic';
 
       let actionsHtml = '';
       if (u.is_primary_admin) {
@@ -136,13 +136,13 @@
       }
 
       return `
-        <tr class="border-t border-[#DDDCD5] hover:bg-black/[0.015]">
+        <tr class="border-t border-[#DCE3DE] hover:bg-black/[0.015]">
           <td class="px-3 py-2.5 text-xs es-tabular">${idx + 1}</td>
           <td class="px-3 py-2.5 text-xs">
-            <div class="font-semibold text-[#1B2426]">${esc(u.name)}</div>
-            <div class="text-[11px] font-mono text-[#616D70]">${esc(u.nip || '-')}</div>
+            <div class="font-semibold text-[#13201C]">${esc(u.name)}</div>
+            <div class="text-[11px] font-mono text-[#5E716A]">${esc(u.nip || '-')}</div>
           </td>
-          <td class="px-3 py-2.5 text-xs text-[#364245]">${esc(u.email)}</td>
+          <td class="px-3 py-2.5 text-xs text-[#2F403A]">${esc(u.email)}</td>
           <td class="px-3 py-2.5 text-xs">
             <span class="px-2 py-0.5 rounded font-semibold ${roleCls}">${esc(u.role)}</span>
           </td>
@@ -384,12 +384,12 @@
     if (isDeactivating) {
       noteEl.className = 'px-3 py-2 rounded text-[11px] leading-relaxed es-badge-amber';
       noteEl.textContent = 'Akun yang dinonaktifkan tidak dapat login kembali dan seluruh sesi/token aktif akun tersebut akan langsung dicabut.';
-      confirmBtn.className = 'px-3.5 py-1.5 rounded text-xs font-semibold bg-[#9E2A2B] text-white disabled:opacity-50';
+      confirmBtn.className = 'px-3.5 py-1.5 rounded text-xs font-semibold bg-[#A32A29] text-white disabled:opacity-50';
       confirmBtn.textContent = 'Ya, Nonaktifkan';
     } else {
       noteEl.className = 'px-3 py-2 rounded text-[11px] leading-relaxed es-badge-green';
       noteEl.textContent = 'Setelah diaktifkan, pengguna dapat login dan mengakses fitur sesuai role-nya.';
-      confirmBtn.className = 'px-3.5 py-1.5 rounded text-xs font-semibold bg-[#2F6F4E] text-white disabled:opacity-50';
+      confirmBtn.className = 'px-3.5 py-1.5 rounded text-xs font-semibold bg-[#1B6B56] text-white disabled:opacity-50';
       confirmBtn.textContent = 'Ya, Aktifkan';
     }
 

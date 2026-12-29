@@ -4,6 +4,7 @@ use App\Http\Controllers\Api\V1\Admin\DashboardController as AdminDashboardContr
 use App\Http\Controllers\Api\V1\AuditLogController;
 use App\Http\Controllers\Api\V1\DashboardController;
 use App\Http\Controllers\Api\V1\HealthController;
+use App\Http\Controllers\Api\V1\ReportController;
 use Illuminate\Support\Facades\Route;
 
 // Health Check (Publik)
@@ -18,5 +19,13 @@ Route::prefix('v1')->middleware('auth.remote')->group(function () {
     // Route khusus Admin (dipisah rapi per hak akses)
     Route::middleware('role:ADMIN')->prefix('admin')->group(function () {
         Route::get('/dashboard/summary', [AdminDashboardController::class, 'index']);
+    });
+
+    // Laporan & Cetak khusus ADMIN
+    Route::middleware('role:ADMIN')->prefix('reports')->group(function () {
+        Route::get('/transactions', [ReportController::class, 'transactions']);
+        Route::get('/weekly', [ReportController::class, 'weekly']);
+        Route::get('/alerts', [ReportController::class, 'alerts']);
+        Route::get('/export/csv', [ReportController::class, 'exportCsv']);
     });
 });

@@ -3,48 +3,52 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Login — ElectroStock</title>
+  <title>Login — ElectroStock WMS</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../assets/css/app.css" />
   <style>
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     }
     .brand-surface {
-      background-color: #0F172A;
+      background: linear-gradient(155deg, #071E19 0%, #0E352C 55%, #164C3E 100%);
       background-image:
-        radial-gradient(circle at 18% 18%, rgba(37, 99, 235, 0.22) 0%, transparent 52%),
-        radial-gradient(circle at 88% 82%, rgba(56, 189, 248, 0.14) 0%, transparent 48%);
+        radial-gradient(circle at 18% 18%, rgba(197, 155, 67, 0.22) 0%, transparent 48%),
+        radial-gradient(circle at 86% 84%, rgba(45, 138, 110, 0.24) 0%, transparent 50%),
+        linear-gradient(155deg, #071E19 0%, #0E352C 55%, #164C3E 100%);
     }
     .clean-input {
       width: 100%;
-      padding: 0.7rem 0.95rem;
+      padding: 0.72rem 0.95rem;
       font-size: 0.875rem;
-      color: #0F172A;
+      color: #13201C;
       background-color: #FFFFFF;
-      border: 1px solid #CBD5E1;
+      border: 1px solid #C6D1CA;
       border-radius: 0.625rem;
       outline: none;
       transition: border-color 0.18s ease, box-shadow 0.18s ease;
     }
     .clean-input::placeholder {
-      color: #94A3B8;
+      color: #8A9C94;
     }
     .clean-input:focus {
-      border-color: #2563EB;
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+      border-color: #145344;
+      box-shadow: 0 0 0 3px rgba(20, 83, 68, 0.15);
     }
     .clean-btn {
-      background-color: #0F172A;
+      background: linear-gradient(180deg, #17614F 0%, #104538 100%);
       color: #FFFFFF;
+      border: 1px solid #0E3E32;
       border-radius: 0.625rem;
-      transition: background-color 0.18s ease, transform 0.12s ease;
+      box-shadow: 0 4px 12px rgba(16, 69, 56, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+      transition: background 0.18s ease, transform 0.12s ease, box-shadow 0.18s ease;
     }
     .clean-btn:hover {
-      background-color: #1E293B;
+      background: linear-gradient(180deg, #124E3F 0%, #0B3228 100%);
+      box-shadow: 0 6px 16px rgba(16, 69, 56, 0.3);
     }
     .clean-btn:active {
       transform: translateY(1px);
@@ -55,72 +59,77 @@
     }
   </style>
 </head>
-<body class="min-h-screen bg-slate-50 text-slate-900 antialiased flex">
+<body class="min-h-screen bg-[#F4F6F4] text-[#13201C] antialiased flex">
   <div class="w-full min-h-screen grid grid-cols-1 lg:grid-cols-12">
     <!-- Left Brand Panel -->
-    <aside class="brand-surface relative overflow-hidden lg:col-span-5 px-8 py-10 sm:px-12 lg:px-14 lg:py-12 flex flex-col justify-between text-white">
-      <!-- Subtle curved organic lines (no grid/boxes) -->
-      <svg class="pointer-events-none absolute inset-0 w-full h-full opacity-[0.12]" viewBox="0 0 600 800" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <path d="M-80 620 C 120 480, 320 740, 680 460" stroke="#93C5FD" stroke-width="1.25" />
-        <path d="M-60 675 C 160 540, 360 790, 700 520" stroke="#CBD5E1" stroke-width="1" />
-        <path d="M-100 180 C 180 40, 380 280, 680 110" stroke="#60A5FA" stroke-width="1" />
+    <aside class="brand-surface relative overflow-hidden lg:col-span-5 px-8 py-10 sm:px-12 lg:px-14 lg:py-12 flex flex-col justify-between text-white border-r-2 border-[#C59B43]/60">
+      <!-- Subtle curved organic lines -->
+      <svg class="pointer-events-none absolute inset-0 w-full h-full opacity-[0.14]" viewBox="0 0 600 800" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path d="M-80 620 C 120 480, 320 740, 680 460" stroke="#DFBE6E" stroke-width="1.25" />
+        <path d="M-60 675 C 160 540, 360 790, 700 520" stroke="#9AC2B3" stroke-width="1" />
+        <path d="M-100 180 C 180 40, 380 280, 680 110" stroke="#DFBE6E" stroke-width="1" />
       </svg>
 
       <!-- Top Brand Mark -->
       <div class="relative z-10 flex items-center gap-3.5">
-        <div class="w-10 h-10 rounded-xl bg-white/10 border border-white/15 backdrop-blur-sm flex items-center justify-center shrink-0">
-          <span class="font-bold text-sm tracking-tight text-white">ES</span>
+        <div class="es-brand-mark w-10 h-10 flex items-center justify-center shrink-0">
+          <span class="font-extrabold text-sm tracking-tight">ES</span>
         </div>
         <div>
-          <div class="font-semibold text-[15px] leading-tight tracking-tight text-white">ElectroStock</div>
-          <div class="text-xs text-slate-400 mt-0.5">PT. ElectroStock Indonesia Jaya</div>
+          <div class="font-bold text-[15px] leading-tight tracking-tight text-white">ElectroStock WMS</div>
+          <div class="text-xs text-[#C7D7CE] mt-0.5">PT. ElectroStock Indonesia Jaya</div>
         </div>
       </div>
 
       <!-- Main Copy -->
       <div class="relative z-10 my-12 lg:my-0 max-w-md">
-        <h1 class="text-3xl sm:text-[34px] font-semibold leading-[1.2] tracking-tight text-white">
-          Kelola stok gudang elektronik tanpa ribet.
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-[#DFBE6E]/35 text-[11px] font-medium text-[#EBD28F] mb-5">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#DFBE6E]"></span>
+          <span>Sistem Manajemen Gudang Elektronik</span>
+        </div>
+        <h1 class="text-3xl sm:text-[34px] font-bold leading-[1.2] tracking-tight text-white">
+          Kelola stok gudang elektronik lebih rapi &amp; presisi.
         </h1>
-        <p class="text-[15px] text-slate-300/90 mt-4 leading-relaxed">
-          Catat barang masuk, keluar, dan mutasi rak harian dari satu pintu.
+        <p class="text-[14.5px] text-[#CFE0D7] mt-4 leading-relaxed">
+          Pantau arus barang masuk, keluar, alert stok kritis, dan laporan audit secara terpusat dari satu pintu.
         </p>
       </div>
 
       <!-- Bottom Footnote -->
-      <div class="relative z-10 text-xs text-slate-400/90 border-t border-white/10 pt-5">
-        &copy; 2026 PT. ElectroStock Indonesia Jaya
+      <div class="relative z-10 text-xs text-[#A5BEB2] border-t border-white/10 pt-5 flex items-center justify-between">
+        <span>&copy; 2026 PT. ElectroStock Indonesia Jaya</span>
+        <span class="text-[#DFBE6E] font-medium">v2.2</span>
       </div>
     </aside>
 
     <!-- Right Form Panel -->
-    <main class="lg:col-span-7 bg-white px-6 py-12 sm:px-12 lg:px-16 flex items-center justify-center">
-      <div class="w-full max-w-[400px]">
-        <div class="mb-8">
-          <p class="text-xs font-medium text-blue-600 mb-2">Masuk akun</p>
-          <h2 class="text-2xl font-semibold tracking-tight text-slate-900">Halo, silakan masuk</h2>
-          <p class="text-sm text-slate-500 mt-1.5">Pakai email kerja dan password yang sudah terdaftar.</p>
+    <main class="lg:col-span-7 bg-[#F8FAF8] px-6 py-12 sm:px-12 lg:px-16 flex items-center justify-center">
+      <div class="w-full max-w-[420px] bg-white border border-[#DCE3DE] rounded-2xl p-8 sm:p-9 shadow-[0_10px_35px_rgba(9,37,31,0.06)]">
+        <div class="mb-7">
+          <p class="text-xs font-semibold uppercase tracking-wider text-[#9A7427] mb-2">Akses Portal</p>
+          <h2 class="text-2xl font-bold tracking-tight text-[#13201C]">Selamat datang kembali</h2>
+          <p class="text-sm text-[#5E716A] mt-1.5">Masuk menggunakan email kerja dan password yang terdaftar.</p>
         </div>
 
         <!-- Existing error container (ID & hidden class preserved for login.js) -->
-        <div id="loginError" class="hidden mb-5 px-3.5 py-2.5 rounded-lg text-xs font-medium bg-red-50 text-red-700 border border-red-200"></div>
+        <div id="loginError" class="hidden mb-5 px-3.5 py-2.5 rounded-lg text-xs font-medium bg-[#FBEAEA] text-[#881B1B] border border-[#E8BABA]"></div>
 
         <!-- Existing form (IDs preserved for login.js) -->
-        <form id="loginForm" class="space-y-5">
+        <form id="loginForm" class="space-y-4">
           <div>
-            <label for="email" class="block text-sm font-medium text-slate-700 mb-1.5">Email</label>
+            <label for="email" class="block text-xs font-semibold text-[#2F403A] mb-1.5 uppercase tracking-wide">Email Kerja</label>
             <input
               id="email"
               type="email"
               required
               autocomplete="username"
               class="clean-input"
-              placeholder="nama@perusahaan.co.id"
+              placeholder="nama@electrostock.id"
             />
           </div>
 
           <div>
-            <label for="password" class="block text-sm font-medium text-slate-700 mb-1.5">Password</label>
+            <label for="password" class="block text-xs font-semibold text-[#2F403A] mb-1.5 uppercase tracking-wide">Password</label>
             <input
               id="password"
               type="password"
@@ -131,13 +140,13 @@
             />
           </div>
 
-          <button id="btnSubmit" type="submit" class="clean-btn w-full py-2.5 px-4 text-sm font-medium shadow-sm">
-            Masuk
+          <button id="btnSubmit" type="submit" class="clean-btn w-full py-2.5 px-4 text-sm font-semibold mt-2">
+            Masuk ke Dashboard
           </button>
         </form>
 
-        <p class="text-xs text-slate-500 mt-7 leading-relaxed">
-          Lupa akses atau akun belum aktif? Hubungi admin IT internal.
+        <p class="text-xs text-[#5E716A] mt-6 pt-5 border-t border-[#E6ECE8] leading-relaxed text-center">
+          Lupa akses atau akun belum aktif? Hubungi administrator IT internal.
         </p>
       </div>
     </main>

@@ -11,9 +11,9 @@
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
   }[c]));
 
-  const ICON_PHONE = '<svg class="w-3.5 h-3.5 shrink-0 text-[#616D70]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>';
-  const ICON_EMAIL = '<svg class="w-3.5 h-3.5 shrink-0 text-[#616D70]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>';
-  const ICON_MAP = '<svg class="w-3.5 h-3.5 shrink-0 text-[#616D70] mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>';
+  const ICON_PHONE = '<svg class="w-3.5 h-3.5 shrink-0 text-[#5E716A]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>';
+  const ICON_EMAIL = '<svg class="w-3.5 h-3.5 shrink-0 text-[#5E716A]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>';
+  const ICON_MAP = '<svg class="w-3.5 h-3.5 shrink-0 text-[#5E716A] mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>';
 
   window.ESLayout.renderSidebar({
     role: 'ADMIN',
@@ -62,7 +62,7 @@
     const search = document.getElementById('searchInput').value.trim();
     const qs = search ? `?search=${encodeURIComponent(search)}` : '';
 
-    grid.innerHTML = '<div class="es-card p-6 col-span-full text-center text-xs text-[#616D70]">Memuat data supplier dari cluster transaction-service...</div>';
+    grid.innerHTML = '<div class="es-card p-6 col-span-full text-center text-xs text-[#5E716A]">Memuat data supplier dari cluster transaction-service...</div>';
 
     try {
       const res = await window.ESApi.request(`/suppliers${qs}`);
@@ -80,7 +80,7 @@
       }
       countLabel.textContent = 'Gagal memuat supplier';
       showError(`Gagal memuat data supplier: ${err.message} (Pastikan Gateway :8080, Auth :8000, & TX Node :8001–8003 aktif.)`);
-      grid.innerHTML = '<div class="es-card p-6 col-span-full text-center text-xs text-[#9E2A2B]">Tidak dapat terhubung ke layanan transaksi.</div>';
+      grid.innerHTML = '<div class="es-card p-6 col-span-full text-center text-xs text-[#A32A29]">Tidak dapat terhubung ke layanan transaksi.</div>';
     }
   }
 
@@ -91,14 +91,14 @@
       grid.innerHTML = search
         ? `
           <div class="es-card p-10 col-span-full text-center">
-            <div class="text-sm font-semibold text-[#1B2426]">Supplier tidak ditemukan</div>
-            <p class="text-xs text-[#616D70] mt-1">Tidak ada supplier yang cocok dengan kata kunci <strong>"${esc(search)}"</strong>.</p>
+            <div class="text-sm font-semibold text-[#13201C]">Supplier tidak ditemukan</div>
+            <p class="text-xs text-[#5E716A] mt-1">Tidak ada supplier yang cocok dengan kata kunci <strong>"${esc(search)}"</strong>.</p>
           </div>
         `
         : `
           <div class="es-card p-10 col-span-full text-center">
-            <div class="text-sm font-semibold text-[#1B2426]">Belum ada data supplier</div>
-            <p class="text-xs text-[#616D70] mt-1">Klik tombol <strong>+ Tambah Supplier Baru</strong> untuk menambahkan vendor penyedia barang elektronik.</p>
+            <div class="text-sm font-semibold text-[#13201C]">Belum ada data supplier</div>
+            <p class="text-xs text-[#5E716A] mt-1">Klik tombol <strong>+ Tambah Supplier Baru</strong> untuk menambahkan vendor penyedia barang elektronik.</p>
           </div>
         `;
       return;
@@ -110,16 +110,16 @@
       const badgeText = inboundCount > 0 ? `${inboundCount} Transaksi Masuk` : 'Vendor Aktif';
 
       return `
-        <article class="es-card es-accent-primary p-4 flex flex-col justify-between gap-4 transition hover:border-[#B8B6AD]">
+        <article class="es-card es-accent-primary p-4 flex flex-col justify-between gap-4 transition hover:border-[#8A9C94]">
           <div class="space-y-3">
             <div class="flex items-start justify-between gap-2">
               <div class="min-w-0">
-                <h2 class="font-bold text-sm text-[#1B2426] leading-snug break-words">${esc(sup.name)}</h2>
+                <h2 class="font-bold text-sm text-[#13201C] leading-snug break-words">${esc(sup.name)}</h2>
                 <span class="mt-1 inline-flex items-center px-2 py-0.5 rounded text-[10.5px] font-semibold es-tabular ${badgeCls}">${badgeText}</span>
               </div>
             </div>
 
-            <div class="space-y-2 text-xs text-[#364245]">
+            <div class="space-y-2 text-xs text-[#2F403A]">
               <div class="flex items-center gap-2 min-w-0">
                 ${ICON_PHONE}
                 <span class="es-tabular truncate">${esc(sup.phone || '-')}</span>
@@ -130,13 +130,13 @@
               </div>
               <div class="flex items-start gap-2 min-w-0">
                 ${ICON_MAP}
-                <span class="text-[#616D70] leading-relaxed break-words">${esc(sup.address || '-')}</span>
+                <span class="text-[#5E716A] leading-relaxed break-words">${esc(sup.address || '-')}</span>
               </div>
             </div>
           </div>
 
-          <div class="pt-3 border-t border-[#DDDCD5] flex items-center justify-between gap-2">
-            <span class="text-[11px] text-[#616D70]">${inboundCount > 0 ? 'Terhubung barang masuk' : 'Belum ada transaksi'}</span>
+          <div class="pt-3 border-t border-[#DCE3DE] flex items-center justify-between gap-2">
+            <span class="text-[11px] text-[#5E716A]">${inboundCount > 0 ? 'Terhubung barang masuk' : 'Belum ada transaksi'}</span>
             <div class="flex items-center gap-1.5 shrink-0">
               <button type="button" data-edit="${sup.id}" class="px-2.5 py-1 rounded text-xs font-medium es-btn-outline">Edit</button>
               <button type="button" data-del="${sup.id}" class="px-2.5 py-1 rounded text-xs font-medium es-badge-red">Hapus</button>
