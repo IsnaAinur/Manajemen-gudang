@@ -3,60 +3,198 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dashboard Petugas — ElectroStock</title>
+  <title>Dashboard Petugas — ElectroStock WMS</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="../assets/css/app.css" />
 </head>
 <body class="min-h-screen flex flex-col">
-  <header class="es-topbar px-4 py-3 flex items-center justify-between gap-3">
-    <div class="flex items-center gap-3">
-      <div class="es-brand-mark w-8 h-8 rounded flex items-center justify-center font-bold text-xs tracking-wider">ES</div>
-      <div>
-        <div class="font-semibold text-sm leading-tight">ElectroStock</div>
-        <div class="text-xs text-[#C7D7CE]">Petugas Gudang</div>
+  <!-- TOP HEADER -->
+  <header class="es-topbar px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-3 min-w-0">
+      <button id="menuToggle" type="button" class="md:hidden px-2.5 py-1 rounded border border-white/25 text-xs font-medium">Menu</button>
+      <div class="es-brand-mark w-8 h-8 flex items-center justify-center font-extrabold text-xs shrink-0">ES</div>
+      <div class="min-w-0">
+        <div class="font-semibold text-sm leading-tight truncate">ElectroStock WMS — Manajemen Persediaan Gudang Elektronik</div>
+        <div class="text-xs text-[#C7D7CE] leading-tight truncate">PT. ElectroStock Indonesia Jaya · Petugas Portal</div>
       </div>
+    </div>
+    <div class="flex items-center gap-2 text-xs">
+      <span id="servedByBadge" class="px-2.5 py-1 rounded bg-white/10 border border-white/15 font-mono text-[11px]">Node: -</span>
+      <span id="cidBadge" class="hidden sm:inline-block px-2.5 py-1 rounded bg-white/10 border border-white/15 font-mono text-[11px]">CID: -</span>
     </div>
   </header>
 
-  <div class="flex flex-1">
-    <aside class="es-sidebar hidden md:flex flex-col justify-between">
-      <div class="py-3">
+  <div class="flex flex-1 relative">
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="es-sidebar shrink-0 flex flex-col justify-between hidden md:flex md:static absolute inset-y-0 left-0 z-30">
+      <div class="flex-1 overflow-y-auto py-3">
         <div class="px-4 pb-3 mb-2 border-b border-[#DCE3DE] flex items-center gap-2.5">
-          <div id="sidebarAvatar" class="w-8 h-8 rounded text-[#F6F8F6] text-xs font-bold flex items-center justify-center">AF</div>
-          <div class="min-w-0">
-            <div id="sidebarUserName" class="font-semibold text-xs truncate">Petugas</div>
-            <div id="sidebarUserRole" class="text-[11px] text-[#5E716A]">Petugas Gudang</div>
+          <div id="sidebarAvatar" class="w-8 h-8 rounded text-[#F6F8F6] text-xs font-bold flex items-center justify-center shrink-0">AF</div>
+          <div class="min-w-0 flex-1">
+            <div id="sidebarUserName" class="font-semibold text-xs leading-tight truncate">Petugas</div>
+            <div id="sidebarUserRole" class="text-[11px] font-medium text-[#5E716A] mt-0.5">Petugas Gudang</div>
           </div>
         </div>
         <nav id="sidebarNav" class="space-y-4 py-1"></nav>
       </div>
-      <div class="border-t border-[#DCE3DE] p-3 bg-[#F6F8F6]">
+
+      <div class="border-t border-[#DCE3DE] p-3 space-y-2.5 bg-[#F6F8F6]">
+        <div class="px-1 flex items-center justify-between text-xs">
+          <span class="flex items-center gap-2 font-medium">
+            <span class="inline-block w-1.5 h-1.5 rounded-full bg-[#1B6B56]"></span>
+            <span id="systemStatusText">Sistem Online</span>
+          </span>
+          <span class="text-[11px] text-[#5E716A] es-tabular">:8080</span>
+        </div>
         <button id="btnLogout" type="button" class="w-full px-3 py-2 rounded text-xs font-semibold es-btn-outline flex items-center justify-center gap-2"></button>
       </div>
     </aside>
 
-    <main class="flex-1 p-6">
-      <div class="es-card p-6 max-w-xl es-accent-ochre">
-        <div class="text-xs font-semibold uppercase tracking-wider text-[#5E716A]">Area Petugas Gudang</div>
-        <h1 class="text-lg font-bold mt-1">Login Petugas Berhasil</h1>
-        <p class="text-xs text-[#5E716A] mt-2 leading-relaxed">
-          Folder hak akses <strong>Petugas</strong> (<code>frontend/petugas/</code>) sudah dipisahkan rapi dari folder <strong>Admin</strong> (<code>frontend/admin/</code>). Fitur lengkap Dashboard & transaksi Petugas dapat dikembangkan pada branch terpisah.
-        </p>
+    <div id="sidebarBackdrop" class="hidden fixed inset-0 bg-black/40 z-20 md:hidden"></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 min-w-0 p-4 sm:p-6">
+      <!-- Page header -->
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 mb-5 border-b border-[#DCE3DE]">
+        <div class="min-w-0">
+          <div class="text-xs font-medium text-[#5E716A] tracking-wide uppercase">HOME / PETUGAS / DASHBOARD</div>
+          <h1 class="text-lg font-bold tracking-tight mt-0.5">Dashboard Petugas Gudang</h1>
+          <p class="text-xs text-[#5E716A] mt-0.5">Ringkasan operasional stok fisik, arus barang masuk/keluar, dan aktivitas gudang terbaru.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button id="btnOpenAlert" type="button" class="px-3 py-1.5 rounded text-xs font-semibold es-badge-amber flex items-center gap-1.5">
+            <span>!</span>
+            <span id="alertBtnLabel">Alert Stok: 0 Item</span>
+          </button>
+          <a href="profile.html" class="px-3 py-1.5 rounded text-xs font-semibold es-btn-primary">
+            Profil Akun
+          </a>
+          <button id="btnRefresh" type="button" class="px-3 py-1.5 rounded text-xs font-medium es-btn-outline">
+            Muat Ulang
+          </button>
+        </div>
+      </div>
+
+      <!-- Error Banner -->
+      <div id="dashError" class="hidden mb-4 px-4 py-3 rounded text-xs es-badge-red font-medium"></div>
+
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mb-5">
+        <a href="items.html" class="es-card p-4 es-accent-primary block">
+          <div class="text-xs font-semibold text-[#5E716A] uppercase">Total Data Barang</div>
+          <div class="mt-2 flex items-baseline gap-1.5">
+            <span id="kpiSku" class="text-2xl font-bold es-tabular">-</span>
+            <span class="text-xs text-[#5E716A]">SKU</span>
+          </div>
+          <div class="mt-1.5 text-xs text-[#1B6B56] font-medium">Katalog gudang aktif</div>
+        </a>
+        <a href="stocks.html" class="es-card p-4 es-accent-brick block">
+          <div class="text-xs font-semibold text-[#5E716A] uppercase">Stok Menipis</div>
+          <div class="mt-2 flex items-baseline gap-1.5">
+            <span id="kpiLowStock" class="text-2xl font-bold es-tabular text-[#911B1B]">-</span>
+            <span class="text-xs text-[#5E716A]">Item</span>
+          </div>
+          <div class="mt-1.5 text-xs text-[#5E716A]">Di bawah/sama batas min</div>
+        </a>
+        <a href="inbound.html" class="es-card p-4 es-accent-sage block">
+          <div class="text-xs font-semibold text-[#5E716A] uppercase">Barang Masuk (Bulan Ini)</div>
+          <div class="mt-2 flex items-baseline gap-1.5">
+            <span id="kpiInbound" class="text-2xl font-bold es-tabular">-</span>
+            <span class="text-xs text-[#5E716A]">Unit</span>
+          </div>
+          <div class="mt-1.5 text-xs text-[#5E716A]">Dari supplier resmi</div>
+        </a>
+        <a href="outbound.html" class="es-card p-4 es-accent-ochre block">
+          <div class="text-xs font-semibold text-[#5E716A] uppercase">Barang Keluar (Bulan Ini)</div>
+          <div class="mt-2 flex items-baseline gap-1.5">
+            <span id="kpiOutbound" class="text-2xl font-bold es-tabular">-</span>
+            <span class="text-xs text-[#5E716A]">Unit</span>
+          </div>
+          <div class="mt-1.5 text-xs text-[#5E716A]">Ke cabang &amp; divisi</div>
+        </a>
+      </div>
+
+      <!-- Chart & Activity Feed -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-4">
+        <div class="lg:col-span-2 es-card p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-[#DCE3DE]">
+            <div class="font-semibold text-sm">Arus Barang Elektronik (Masuk vs Keluar)</div>
+            <div class="flex items-center gap-3 text-xs">
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block bg-[#176A54]"></span>Masuk</span>
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block bg-[#C9A24B]"></span>Keluar</span>
+            </div>
+          </div>
+          <div id="chartContainer" class="overflow-x-auto text-xs text-[#5E716A]">Memuat grafik arus barang...</div>
+        </div>
+
+        <div class="es-card p-4 flex flex-col justify-between">
+          <div>
+            <div class="font-semibold text-sm pb-3 border-b border-[#DCE3DE]">Aktivitas Gudang Terbaru</div>
+            <div id="activityFeed" class="text-xs text-[#5E716A] py-2">Memuat aktivitas...</div>
+            <div id="alertSummaryBox" class="hidden mt-2 p-2.5 rounded es-badge-amber text-xs"></div>
+          </div>
+          <a href="audit.html" class="mt-4 w-full py-2 rounded text-xs font-semibold es-btn-primary text-center block">
+            Lihat Riwayat Transaksi
+          </a>
+        </div>
+      </div>
+
+      <!-- Service Status Bar -->
+      <div class="es-card p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div class="flex flex-wrap items-center gap-4">
+          <span class="font-semibold text-[#13201C]">Status Layanan:</span>
+          <span id="statusGateway" class="inline-flex items-center gap-1.5 text-[#5E716A]">
+            <span class="w-2 h-2 rounded-full bg-[#C5D3CA]"></span> Gateway (:8080)
+          </span>
+          <span id="statusWorker" class="inline-flex items-center gap-1.5 text-[#5E716A]">
+            <span class="w-2 h-2 rounded-full bg-[#C5D3CA]"></span> Worker &amp; DB
+          </span>
+          <span id="statusTx" class="inline-flex items-center gap-1.5 text-[#5E716A]">
+            <span class="w-2 h-2 rounded-full bg-[#C5D3CA]"></span> Transaksi &amp; Stok
+          </span>
+        </div>
+        <span id="lastUpdatedLabel" class="text-[11px] text-[#5E716A] es-tabular">Memeriksa koneksi...</span>
       </div>
     </main>
   </div>
 
+  <!-- Alert Modal -->
+  <div id="alertModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+    <div class="es-card w-full max-w-xl max-h-[85vh] flex flex-col overflow-hidden shadow-xl">
+      <div class="px-5 py-3 border-b border-[#DCE3DE] flex items-center justify-between">
+        <h2 class="font-bold text-sm">Peringatan: Stok Barang Menipis</h2>
+        <button id="alertModalClose" type="button" class="px-2.5 py-1 text-xs rounded es-btn-outline">Tutup</button>
+      </div>
+      <div class="p-5 overflow-y-auto">
+        <p class="text-xs text-[#5E716A] mb-3">Daftar SKU yang berada di bawah atau sama dengan batas stok minimum:</p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="text-xs text-[#5E716A] uppercase">
+                <th class="pb-2 pr-3">Kode</th>
+                <th class="pb-2 pr-3">Nama Barang</th>
+                <th class="pb-2 pr-3">Sisa</th>
+                <th class="pb-2 pr-3">Min</th>
+                <th class="pb-2">Status</th>
+              </tr>
+            </thead>
+            <tbody id="alertTableBody"></tbody>
+          </table>
+        </div>
+        <div class="mt-4 flex justify-end">
+          <a href="stocks.html" class="px-3.5 py-1.5 rounded text-xs font-semibold es-btn-primary">Buka Monitoring Stok</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
   <div id="esToast" class="hidden fixed bottom-4 right-4 z-50 px-4 py-2.5 rounded shadow-lg text-xs font-semibold es-toast"></div>
 
   <script src="../assets/js/config.js"></script>
   <script src="../assets/js/api.js"></script>
   <script src="../assets/js/auth.js"></script>
   <script src="../assets/js/layout.js"></script>
-  <script>
-    const session = window.ESAuth.requireRole('PETUGAS', '../auth/login.html');
-    if (session) {
-      window.ESLayout.renderSidebar({ role: 'PETUGAS', user: session.user, activeId: 'dashboard', alertCount: 0 });
-    }
-  </script>
+  <script src="../assets/js/petugas/dashboard.js"></script>
 </body>
 </html>

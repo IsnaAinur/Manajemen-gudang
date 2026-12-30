@@ -54,7 +54,7 @@ window.ESLayout = (function () {
     {
       name: 'Katalog',
       items: [
-        { id: 'items', label: 'Data Barang', href: '#items', ready: false },
+        { id: 'items', label: 'Data Barang', href: 'items.html', ready: true },
         { id: 'suppliers', label: 'Data Supplier', href: 'suppliers.html', ready: true },
       ],
     },
@@ -69,7 +69,7 @@ window.ESLayout = (function () {
     },
     {
       name: 'Akun',
-      items: [{ id: 'profile', label: 'Profil Petugas', href: '#profile', ready: false }],
+      items: [{ id: 'profile', label: 'Profil Petugas', href: 'profile.html', ready: true }],
     },
   ];
 
